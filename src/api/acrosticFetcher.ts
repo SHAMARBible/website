@@ -27,7 +27,7 @@ export interface TestamentAcrostic {
 }
 
 export interface TestamentsData {
-  meta: any;
+  meta: unknown;
   testaments: Record<string, TestamentAcrostic>;
   bookAcrostics: Record<string, string>;
 }
@@ -42,13 +42,21 @@ export const fetchTestamentsOverview = async (): Promise<TestamentsData> => {
   return response.json();
 };
 
+const books = new Map<string, Promise<BookAcrostic>>();
+
 /**
  * Fetches the complete chapters, verses, and subword mappings for a specific book ID (e.g., 'GEN').
- * Uses Vite's BASE_URL to automatically handle GitHub Pages repository paths safely.
+ * Each book is fetched once. Uses Vite's BASE_URL to handle GitHub Pages repository paths safely.
  */
-export const fetchBookAcrostics = async (bookId: string): Promise<BookAcrostic> => {
-  const url = `${import.meta.env.BASE_URL}data/acrostics/books/${bookId}.json`;
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Failed to fetch acrostics for book: ${bookId}`);
-  return response.json();
+export const fetchBookAcrostics = (bookId: string): Promise<BookAcrostic> => {
+  let book = books.get(bookId);
+  if (!book) {
+    book = fetch(`${import.meta.env.BASE_URL}data/acrostics/books/${bookId}.json`).then(response => {
+      if (!response.ok) throw new Error(`Failed to fetch acrostics for book: ${bookId}`);
+      return response.json();
+    });
+    book.catch(() => books.delete(bookId)); // A failed fetch can be tried again.
+    books.set(bookId, book);
+  }
+  return book;
 };

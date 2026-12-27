@@ -1,4 +1,4 @@
-// Single source of truth for Bible Book Acronyms and Metadata
+// The books of the Bible, the number of verses in each chapter, and other names people search by.
 export const BIBLE_BOOKS: { [key: string]: { name: string, verses: number[], aliases?: string[] } } = {
     // Old Testament
     "GEN": { name: "Genesis", verses: [31, 25, 24, 26, 32, 22, 24, 22, 29, 32, 32, 20, 18, 24, 21, 16, 27, 33, 38, 18, 34, 24, 20, 67, 34, 35, 46, 22, 35, 43, 55, 32, 20, 31, 29, 43, 36, 30, 23, 23, 57, 38, 34, 34, 28, 34, 31, 22, 33, 26] },
@@ -22,7 +22,7 @@ export const BIBLE_BOOKS: { [key: string]: { name: string, verses: number[], ali
     "PSA": { name: "Psalms", aliases: ["Psalm"], verses: [6, 12, 8, 8, 12, 10, 17, 9, 20, 18, 7, 8, 6, 7, 5, 11, 15, 50, 14, 9, 13, 31, 6, 10, 22, 12, 14, 9, 11, 12, 24, 11, 22, 22, 28, 12, 40, 22, 13, 17, 13, 11, 5, 26, 17, 11, 9, 14, 20, 23, 19, 9, 6, 7, 23, 13, 11, 11, 17, 12, 8, 12, 11, 10, 13, 20, 7, 35, 36, 5, 24, 20, 28, 23, 10, 12, 20, 72, 13, 19, 16, 8, 18, 12, 13, 17, 7, 18, 52, 17, 16, 15, 5, 23, 11, 13, 12, 9, 9, 5, 8, 28, 22, 35, 45, 48, 43, 13, 31, 7, 10, 10, 9, 8, 18, 19, 2, 29, 176, 7, 8, 9, 4, 8, 5, 6, 5, 6, 8, 8, 3, 18, 3, 3, 21, 26, 9, 8, 24, 13, 10, 7, 12, 15, 21, 10, 20, 14, 9, 6] },
     "PRO": { name: "Proverbs", verses: [33, 22, 35, 27, 23, 35, 27, 36, 18, 32, 31, 28, 25, 35, 33, 33, 28, 24, 29, 30, 31, 29, 35, 34, 28, 28, 27, 28, 27, 33, 31] },
     "ECC": { name: "Ecclesiastes", verses: [18, 26, 22, 16, 20, 12, 29, 17, 18, 20, 10, 14] },
-    "SNG": { name: "Song of Solomon", verses: [17, 17, 11, 16, 16, 13, 13, 14], aliases: ["SongofSolomon", "Song"] },
+    "SNG": { name: "Song of Solomon", verses: [17, 17, 11, 16, 16, 13, 13, 14], aliases: ["Song of Songs"] },
     "ISA": { name: "Isaiah", verses: [31, 22, 26, 6, 30, 13, 25, 22, 21, 34, 16, 6, 22, 32, 9, 14, 14, 7, 25, 6, 17, 25, 18, 23, 12, 21, 13, 29, 24, 33, 9, 20, 24, 17, 10, 22, 38, 22, 8, 31, 29, 25, 28, 28, 25, 13, 15, 22, 26, 11, 23, 15, 12, 17, 13, 12, 21, 14, 21, 22, 11, 12, 19, 12, 25, 24] },
     "JER": { name: "Jeremiah", verses: [19, 37, 25, 31, 31, 30, 34, 22, 26, 25, 23, 17, 27, 22, 21, 21, 27, 23, 15, 18, 14, 30, 40, 10, 38, 24, 22, 17, 32, 24, 40, 44, 26, 22, 19, 32, 21, 28, 18, 16, 18, 22, 13, 30, 5, 28, 7, 47, 39, 46, 64, 34] },
     "LAM": { name: "Lamentations", verses: [22, 22, 66, 22, 22] },
@@ -41,17 +41,17 @@ export const BIBLE_BOOKS: { [key: string]: { name: string, verses: number[], ali
     "ZEC": { name: "Zechariah", verses: [21, 13, 10, 14, 11, 15, 14, 23, 17, 12, 17, 14, 9, 21] },
     "MAL": { name: "Malachi", verses: [14, 17, 18, 6] },
     // New Testament
-    "MAT": { name: "Matthew", verses: [25, 23, 17, 25, 48, 34, 29, 34, 38, 42, 30, 50, 58, 36, 39, 28, 27, 35, 30, 34, 46, 46, 39, 51, 46, 75, 66, 20] },
-    "MRK": { name: "Mark", verses: [45, 28, 35, 41, 43, 56, 37, 38, 50, 52, 33, 44, 37, 72, 47, 20] },
-    "LUK": { name: "Luke", verses: [80, 52, 38, 44, 39, 49, 50, 56, 62, 42, 54, 59, 35, 35, 32, 31, 37, 43, 48, 47, 38, 71, 56, 53] },
-    "JHN": { name: "John", verses: [51, 25, 36, 54, 47, 71, 53, 59, 41, 42, 57, 50, 38, 31, 27, 33, 26, 40, 42, 31, 25] },
+    "MAT": { name: "Matthew", aliases: ["Mt"], verses: [25, 23, 17, 25, 48, 34, 29, 34, 38, 42, 30, 50, 58, 36, 39, 28, 27, 35, 30, 34, 46, 46, 39, 51, 46, 75, 66, 20] },
+    "MRK": { name: "Mark", aliases: ["Mk"], verses: [45, 28, 35, 41, 43, 56, 37, 38, 50, 52, 33, 44, 37, 72, 47, 20] },
+    "LUK": { name: "Luke", aliases: ["Lk"], verses: [80, 52, 38, 44, 39, 49, 50, 56, 62, 42, 54, 59, 35, 35, 32, 31, 37, 43, 48, 47, 38, 71, 56, 53] },
+    "JHN": { name: "John", aliases: ["Jn"], verses: [51, 25, 36, 54, 47, 71, 53, 59, 41, 42, 57, 50, 38, 31, 27, 33, 26, 40, 42, 31, 25] },
     "ACT": { name: "Acts", verses: [26, 47, 26, 37, 42, 15, 60, 40, 43, 48, 30, 25, 52, 28, 41, 40, 34, 28, 41, 38, 40, 30, 35, 27, 27, 32, 44, 31] },
     "ROM": { name: "Romans", verses: [32, 29, 31, 25, 21, 23, 25, 39, 33, 21, 36, 21, 14, 23, 33, 27] },
     "1CO": { name: "1 Corinthians", verses: [31, 16, 23, 21, 13, 20, 40, 13, 27, 33, 34, 31, 13, 40, 58, 24] },
     "2CO": { name: "2 Corinthians", verses: [24, 17, 18, 18, 21, 18, 16, 24, 15, 18, 33, 21, 14] },
     "GAL": { name: "Galatians", verses: [24, 21, 29, 31, 26, 18] },
     "EPH": { name: "Ephesians", verses: [23, 22, 21, 32, 33, 24] },
-    "PHP": { name: "Philippians", verses: [30, 30, 21, 23] },
+    "PHP": { name: "Philippians", aliases: ["Phil"], verses: [30, 30, 21, 23] },
     "COL": { name: "Colossians", verses: [29, 23, 25, 18] },
     "1TH": { name: "1 Thessalonians", verses: [10, 20, 13, 18, 28] },
     "2TH": { name: "2 Thessalonians", verses: [12, 17, 18] },
@@ -74,81 +74,3 @@ export const BIBLE_BOOK_ORDER = [
     "GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST", "JOB", "PSA", "PRO", "ECC", "SNG", "ISA", "JER", "LAM", "EZK", "DAN", "HOS", "JOL", "AMO", "OBA", "JON", "MIC", "NAM", "HAB", "ZEP", "HAG", "ZEC", "MAL",
     "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"
 ];
-
-export interface TestamentGroup {
-  words: string;
-  description: string;
-  books: string[];
-}
-
-// The words of each testament's phrase, over the books they cover. Each group needs one letter for
-// every book in it. When a testament phrase changes in the sheet, change its words here too.
-export const NT_GROUPS: TestamentGroup[] = [
-  {
-    words: "JESUS",
-    description: "Gospels & Acts (The Foundation)",
-    books: ["MAT", "MRK", "LUK", "JHN", "ACT"]
-  },
-  {
-    words: "HAS COME TO LEAD",
-    description: "Paul's Epistles (The Church Age)",
-    books: ["ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM"]
-  },
-  {
-    words: "US TO GLORY",
-    description: "General Epistles & Revelation (The Future)",
-    books: ["HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"]
-  }
-];
-
-export const OT_GROUPS: TestamentGroup[] = [
-  {
-    words: "IN THE",
-    description: "Law (The Foundation)",
-    books: ["GEN", "EXO", "LEV", "NUM", "DEU"]
-  },
-  {
-    words: "PROMISED LAND",
-    description: "History (The Kingdom)",
-    books: ["JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST"]
-  },
-  {
-    words: "WE AWAIT THE",
-    description: "Wisdom & Major Prophets (The Heart & Vision)",
-    books: ["JOB", "PSA", "PRO", "ECC", "SNG", "ISA", "JER", "LAM", "EZK", "DAN"]
-  },
-  {
-    words: "DAY OF THE LORD",
-    description: "Minor Prophets (The Hope)",
-    books: ["HOS", "JOL", "AMO", "OBA", "JON", "MIC", "NAM", "HAB", "ZEP", "HAG", "ZEC", "MAL"]
-  }
-];
-
-export interface VerseTarget {
-  bookId: string;
-  chapter: string;
-  verse: string;
-}
-
-export const TARGET_SCHEDULE: Record<string, VerseTarget> = {
-  // ISO Date (YYYY-MM-DD): Target. Used for Verse of the Day behavior.
-  "default": { bookId: "REV", chapter: "2", verse: "10" }
-};
-
-/**
- * Given an acrostic string and a 1-based target count, returns the actual letter character.
- */
-export const getAcrosticLetter = (str: string, targetLetterCount: number): string => {
-  let count = 0;
-  for (let i = 0; i < str.length; i++) {
-    if (/[A-Za-z]/.test(str[i])) {
-      count++;
-      if (count === targetLetterCount) {
-        return str[i].toUpperCase();
-      }
-    }
-  }
-  return '?';
-};
-
-
