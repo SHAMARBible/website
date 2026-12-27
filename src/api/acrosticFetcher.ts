@@ -32,12 +32,16 @@ export interface TestamentsData {
   bookAcrostics: Record<string, string>;
 }
 
+// The phrases change often, and GitHub Pages lets a browser reuse a saved file for 10 minutes. This asks
+// the server first each time, and the file is only sent again if it has changed.
+const NEWEST: RequestInit = { cache: 'no-cache' };
+
 /**
  * Fetches the top-level testament summaries containing overall NT and OT acrostics.
  */
 export const fetchTestamentsOverview = async (): Promise<TestamentsData> => {
   const url = `${import.meta.env.BASE_URL}data/acrostics/testaments.json`;
-  const response = await fetch(url);
+  const response = await fetch(url, NEWEST);
   if (!response.ok) throw new Error(`Failed to fetch testaments overview`);
   return response.json();
 };
@@ -51,7 +55,7 @@ const books = new Map<string, Promise<BookAcrostic>>();
 export const fetchBookAcrostics = (bookId: string): Promise<BookAcrostic> => {
   let book = books.get(bookId);
   if (!book) {
-    book = fetch(`${import.meta.env.BASE_URL}data/acrostics/books/${bookId}.json`).then(response => {
+    book = fetch(`${import.meta.env.BASE_URL}data/acrostics/books/${bookId}.json`, NEWEST).then(response => {
       if (!response.ok) throw new Error(`Failed to fetch acrostics for book: ${bookId}`);
       return response.json();
     });
