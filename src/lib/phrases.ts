@@ -10,7 +10,7 @@ const PROPER = new Set((
   'ezra gad gentile gibeah gideon gilboa gilead god gog goliath goshen hagar haman hannah hazael hazor hezekiah hiram i ' +
   'i\'ll immanuel isaac isaiah ishmael israel issachar jabez jacob jael jehoram jehoshaphat jehu jephthah jeremiah jericho ' +
   'jerusalem jesse jesus jethro jew jezebel joab joash job jonah jonathan jordan joseph joshua josiah judah korah laban ' +
-  'laodicean lazarus levi leviathan levites lydia manasseh michael midian moab molech moriah moses naaman naboth naphtali ' +
+  'laodicean lazarus levi leviathan levites lot lydia manasseh michael midian moab molech moriah moses naaman naboth naphtali ' +
   'nebuchadnezzar nineveh noah o og oholah oholibah orpah passover paul pergamum peter pharaoh phillie rachel rahab rameses ' +
   'rebekah reuben rome ruth sabbath samson samuel sarah sardis satan saul savior shechem shiloh shimei sihon simeon sinai ' +
   'sisera smyrna sodom solomon stephen sheba tabitha tamar thyatira tyre uriah uzzah uzziah vashti yahweh zacchaeus ' +

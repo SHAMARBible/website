@@ -42,6 +42,13 @@ const wordStartsOf = (phrase: string): Record<number, string> => {
   return starts;
 };
 
+// Whether the books are grouped under the words of their testament's line. Off until it is chosen,
+// and then remembered in this browser.
+const SECTIONS_KEY = 'shamar-sections';
+const savedSections = () => {
+  try { return localStorage.getItem(SECTIONS_KEY) === 'on'; } catch { return false; }
+};
+
 interface ChapterProps {
   bookId: string;
   number: string;
@@ -78,6 +85,7 @@ export const ReadView: React.FC<ReadViewProps> = ({ data, target, jump, hidden, 
   const [books, setBooks] = useState<Record<string, BookAcrostic>>({});
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [texts, setTexts] = useState<Record<string, TextBlock[]>>({}); // the open chapters, by "PSA-23"
+  const [showSections, setShowSections] = useState(savedSections);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -112,6 +120,11 @@ export const ReadView: React.FC<ReadViewProps> = ({ data, target, jump, hidden, 
     // Closing a long chapter from its end would leave the page far below it.
     const row = document.getElementById(`line-${key}`) ?? document.getElementById(`line-${bookId}`);
     if (row && row.getBoundingClientRect().top < 0) row.scrollIntoView({ block: 'center' });
+  };
+
+  const toggleSections = () => {
+    setShowSections(!showSections);
+    try { localStorage.setItem(SECTIONS_KEY, showSections ? 'off' : 'on'); } catch { /* It still works for this visit. */ }
   };
 
   const openAll = async () => {
@@ -157,6 +170,7 @@ export const ReadView: React.FC<ReadViewProps> = ({ data, target, jump, hidden, 
                 <div className="depth">
                   <button type="button" onClick={openAll} disabled={busy}>{busy ? 'Opening…' : 'Open every chapter'}</button>
                   <button type="button" onClick={() => { setOpen(new Set()); setTexts({}); }}>Close them all</button>
+                  <button type="button" onClick={toggleSections}>{showSections ? 'Hide sections' : 'Show sections'}</button>
                 </div>
               </>
             )}
@@ -172,7 +186,7 @@ export const ReadView: React.FC<ReadViewProps> = ({ data, target, jump, hidden, 
                 const onlyText = verses.length === 1 ? texts[`${id}-1`] : undefined;
                 return (
                   <React.Fragment key={id}>
-                    {wordStarts[place] && <li className="word-start"><span>{wordStarts[place]}</span> <span className="note">{groupNote(id, wordStarts[place])}</span></li>}
+                    {showSections && wordStarts[place] && <li className="word-start"><span>{wordStarts[place]}</span> <span className="note">{groupNote(id, wordStarts[place])}</span></li>}
                     <li id={`line-${id}`} className={`book${isOpen || onlyText ? ' open' : ''}`}>
                       {/* A one-chapter book has a letter for each verse, so it opens straight to its text. */}
                       <button type="button" className="row" aria-expanded={isOpen || !!onlyText} onClick={() => (verses.length === 1 ? toggleText(id, '1') : toggleBook(id))}>
