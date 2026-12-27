@@ -32,6 +32,16 @@ const TITLES: Array<[RegExp, string]> = [
 
 export const isOldTestament = (bookId: string) => BIBLE_BOOK_ORDER.indexOf(bookId) < 39;
 
+/**
+ * Where a verse word's letter is: at its start, or at the x of a word like "Examined", which can stand
+ * for the letter X. It is -1 when the word does not fit the letter.
+ */
+export const letterPlace = (word: string, letter: string) => {
+  const start = word.toUpperCase();
+  if (start[0] === letter) return 0;
+  return letter === 'X' && start.startsWith('EX') ? 1 : -1;
+};
+
 export const lettersOf = (text: string) => text.toUpperCase().replace(/[^A-Z]/g, '');
 
 /** A phrase as a sentence, in one piece for each section. The sheet marks sections with "|". */

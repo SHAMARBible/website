@@ -56,7 +56,7 @@ const CONDITIONS = [
   {
     goal: 'To make the next level possible',
     items: [
-      ['No X.', 'Every X needs a line below it that starts with X, so use one only when that line is already found.', 'Strongly preferred here.'],
+      ['No X.', 'Every X needs a line below it that starts with X, so use one only when that line is already found. A verse word can start with “Ex” instead, such as “Examined” for Exodus 9:7.', 'Strongly preferred here.'],
       ['No hyphens in verse words.', 'Use “Shepherd,” not “Shepherd-King.”', 'Preferred here.'],
       ['About three words to one.', 'If you use subwords, each one stands for about three words of the verse. This limits how long the verse word can be.', 'Not used here.']
     ]

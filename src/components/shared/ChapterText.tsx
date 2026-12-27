@@ -1,5 +1,6 @@
 import React from 'react';
 import { TRANSLATION, type TextBlock } from '../../api/bibleText';
+import { letterPlace } from '../../lib/phrases';
 
 // A chapter's text, with each verse beside its word, or beside its letter from the
 // chapter's line if the chapter has no verse words yet.
@@ -14,9 +15,14 @@ interface ChapterTextProps {
   onClose: () => void;
 }
 
+const Word: React.FC<{ word: string; letter: string }> = ({ word, letter }) => {
+  const at = Math.max(0, letterPlace(word, letter));
+  return <span className="word">{word.slice(0, at)}<span className="first">{word[at]}</span>{word.slice(at + 1)}</span>;
+};
+
 const Verse: React.FC<{ id: string; letter: string; word?: string; number: number; found: boolean; children: React.ReactNode }> = ({ id, letter, word, number, found, children }) => (
   <div id={id} className={`verse${found ? ' found' : ''}`}>
-    {word ? <span className="word"><span className="first">{word[0]}</span>{word.slice(1)}</span> : <span className="letter" aria-hidden="true">{letter}</span>}
+    {word ? <Word word={word} letter={letter} /> : <span className="letter" aria-hidden="true">{letter}</span>}
     <span className="label">{number}</span>
     <p>{children}</p>
   </div>

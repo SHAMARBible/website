@@ -4,7 +4,7 @@ import { fetchBookAcrostics, type BookAcrostic, type ChapterAcrostic, type Testa
 import { fetchChapterText, type TextBlock } from '../../api/bibleText';
 import { BIBLE_BOOKS, BIBLE_BOOK_ORDER } from '../../data/metadata/bibleBooks';
 import { groupNote } from '../../data/metadata/groupNotes';
-import { isOldTestament, lettersOf, sectionsOf } from '../../lib/phrases';
+import { isOldTestament, letterPlace, lettersOf, sectionsOf } from '../../lib/phrases';
 import { ChapterText } from '../shared/ChapterText';
 import { Phrase } from '../shared/Phrase';
 
@@ -26,7 +26,7 @@ const verseWordsOf = (chapter: ChapterAcrostic, letters: string, oldTestament: b
   const words = Object.entries(chapter.verses)
     .map(([verse, v]) => [verse, v.acrostic.replace(/\s*\(\d+\)/, '')])
     .filter(([, word]) => /^[a-z’'-]*[a-z]$/i.test(word));
-  if (words.some(([verse, word]) => lettersOf(word)[0] !== letters[Number(verse) - 1])) return {};
+  if (words.some(([verse, word]) => letterPlace(word, letters[Number(verse) - 1]) < 0)) return {};
   return Object.fromEntries(words.map(([verse, word]) => [verse, sectionsOf(word, oldTestament)[0]]));
 };
 
