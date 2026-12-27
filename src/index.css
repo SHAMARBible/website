@@ -73,10 +73,6 @@ button.row:hover .line { text-decoration: underline; text-decoration-color: var(
 .chapters .label { text-align: right; font-variant-numeric: tabular-nums; line-height: 28px; }
 .chapters .line { font-size: 20px; line-height: 1.4; }
 .chapters .found { background: var(--wash); box-shadow: 0 0 0 8px var(--wash); }
-.verses-btn { margin-left: 10px; font-family: var(--sans); font-size: 16px; font-weight: 700; color: var(--thread); white-space: nowrap; }
-.verses { margin: 8px 0 14px; }
-.verses li { grid-template-columns: 28px 130px minmax(0, 1fr); font-size: 18px; }
-.verses em { color: var(--soft); }
 .open-text:hover .line { text-decoration: underline; text-decoration-color: var(--thread-soft); text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 /* A chapter's text, with the letters of its line down the side. */
@@ -86,6 +82,12 @@ button.row:hover .line { text-decoration: underline; text-decoration-color: var(
 .verse .label { text-align: right; font-variant-numeric: tabular-nums; }
 .verse p { font-size: 19px; line-height: 1.55; }
 .verse.found { background: var(--wash); box-shadow: 0 0 0 3px var(--wash); }
+/* With verse words, the number comes first and the word takes the letter's place. */
+.with-words { max-width: 800px; }
+.with-words .verse { grid-template-columns: 34px 128px minmax(0, 1fr); }
+.with-words .verse .label { order: -1; }
+.with-words .letter { text-align: left; }
+.word { font-size: 20px; line-height: 1.2; }
 .text-line { display: block; }
 .missing { color: var(--soft); font-style: italic; }
 .text .heading, .text .subtitle, .text .source { margin-left: 84px; }
@@ -95,6 +97,7 @@ button.row:hover .line { text-decoration: underline; text-decoration-color: var(
 .text .source { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 18px; text-align: left; }
 .text .source a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .text .source button { font-weight: 700; color: var(--thread); }
+.text.with-words .heading, .text.with-words .subtitle, .text.with-words .source { margin-left: 186px; }
 .book > .text { margin-left: -4px; }
 .notice { position: fixed; bottom: 24px; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100vw - 36px); padding: 12px 20px; font-family: var(--sans); font-size: 17px; background: var(--ink); color: var(--linen); border-radius: 6px; }
 
@@ -171,12 +174,14 @@ button.row:hover .line { text-decoration: underline; text-decoration-color: var(
   .practice-link { float: none; display: inline-block; margin: 0 0 8px; }
   .chapters { padding-left: 8px; }
   .chapters li { grid-template-columns: 26px minmax(0, 1fr); gap: 0 10px; scroll-margin-top: 150px; }
-  .verses { margin-left: -36px; }
   .verse { grid-template-columns: 26px 22px minmax(0, 1fr); gap: 0 9px; scroll-margin: 150px; }
   .verse .letter { font-size: 21px; }
   .verse p { font-size: 18px; }
   .text .heading, .text .subtitle, .text .source { margin-left: 66px; }
-  .verses li { grid-template-columns: 26px 84px minmax(0, 1fr); font-size: 17px; }
+  /* The word sits above its verse, so the text keeps its width. */
+  .with-words .verse { grid-template-columns: 26px minmax(0, 1fr); padding: 7px 0; }
+  .with-words .verse p { grid-column: 2; }
+  .text.with-words .heading, .text.with-words .subtitle, .text.with-words .source { margin-left: 35px; }
   .practice { padding-top: 40px; }
   .card { padding: 26px 22px 24px; }
   .guide section { margin-top: 56px; scroll-margin-top: 130px; }
@@ -187,4 +192,4 @@ button.row:hover .line { text-decoration: underline; text-decoration-color: var(
   .choices dd .label { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
-@media print { .bar, .depth, .verses-btn { display: none; } }
+@media print { .bar, .depth { display: none; } }

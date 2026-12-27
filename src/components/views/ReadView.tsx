@@ -17,13 +17,16 @@ const TESTAMENTS = [
   { key: 'NT', name: 'New Testament', books: BIBLE_BOOK_ORDER.slice(39) }
 ];
 
-/** The verse words of a chapter, or none if any was written for an earlier version of its line. */
-const verseWordsOf = (chapter: ChapterAcrostic) => {
-  const letters = lettersOf(chapter.acrostic);
+/**
+ * The verse words of a chapter by verse number, or none if any was written for an earlier version
+ * of its line. A few cells in the sheet hold notes instead of a word, and are left out.
+ */
+const verseWordsOf = (chapter: ChapterAcrostic, letters: string, oldTestament: boolean): Record<string, string> => {
   const words = Object.entries(chapter.verses)
-    .filter(([, v]) => v.acrostic && v.subwords.length)
-    .map(([verse, v]) => ({ verse, word: v.acrostic.replace(/\s*\(\d+\)/, ''), subwords: v.subwords.map(s => s.word).join(', ') }));
-  return words.every(w => lettersOf(w.word)[0] === letters[Number(w.verse) - 1]) ? words : [];
+    .map(([verse, v]) => [verse, v.acrostic.replace(/\s*\(\d+\)/, '')])
+    .filter(([, word]) => /^[a-z’'-]*[a-z]$/i.test(word));
+  if (words.some(([verse, word]) => lettersOf(word)[0] !== letters[Number(verse) - 1])) return {};
+  return Object.fromEntries(words.map(([verse, word]) => [verse, sectionsOf(word, oldTestament)[0]]));
 };
 
 interface ChapterProps {
@@ -36,27 +39,16 @@ interface ChapterProps {
 }
 
 const Chapter: React.FC<ChapterProps> = ({ bookId, number, chapter, text, target, onToggle }) => {
-  const [showWords, setShowWords] = useState(false);
   const old = isOldTestament(bookId);
-  const words = verseWordsOf(chapter);
+  const letters = lettersOf(chapter.acrostic);
   const found = target?.bookId === bookId && target.chapter === number;
   return (
     <li id={`line-${bookId}-${number}`} className={found && !text ? 'found' : undefined}>
       <span className="label">{number}</span>
       <div>
         <button type="button" className="open-text" aria-expanded={!!text} onClick={onToggle}><Phrase sections={sectionsOf(chapter.acrostic, old)} /></button>
-        {words.length > 0 && (
-          <button type="button" className="verses-btn" aria-expanded={showWords} onClick={() => setShowWords(!showWords)}>{showWords ? 'close verse words' : 'verse words'}</button>
-        )}
-        {showWords && (
-          <ol className="verses">
-            {words.map(w => (
-              <li key={w.verse}><span className="label">{w.verse}</span><Phrase sections={sectionsOf(w.word, old)} /><em>{w.subwords}</em></li>
-            ))}
-          </ol>
-        )}
       </div>
-      {text && <ChapterText idPrefix={`verse-${bookId}-${number}`} label={`${BIBLE_BOOKS[bookId].name} ${number}`} letters={lettersOf(chapter.acrostic)} blocks={text} foundVerse={found ? target.verse : undefined} onClose={onToggle} />}
+      {text && <ChapterText idPrefix={`verse-${bookId}-${number}`} label={`${BIBLE_BOOKS[bookId].name} ${number}`} letters={letters} words={verseWordsOf(chapter, letters, old)} blocks={text} foundVerse={found ? target.verse : undefined} onClose={onToggle} />}
     </li>
   );
 };
@@ -87,9 +79,10 @@ export const ReadView: React.FC<ReadViewProps> = ({ data, target, jump, hidden, 
   }, []);
 
   const openText = useCallback(async (bookId: string, chapter: string) => {
-    const blocks = await fetchChapterText(bookId, chapter);
+    const [blocks, book] = await Promise.all([fetchChapterText(bookId, chapter), fetchBookAcrostics(bookId)]);
     flushSync(() => {
       setFailed(false);
+      setBooks(prev => ({ ...prev, [bookId]: book })); // for the verse words
       setTexts(prev => ({ ...prev, [`${bookId}-${chapter}`]: blocks }));
     });
   }, []);
@@ -156,6 +149,7 @@ export const ReadView: React.FC<ReadViewProps> = ({ data, target, jump, hidden, 
               const { name: book, verses } = BIBLE_BOOKS[id];
               const old = isOldTestament(id);
               const isOpen = open.has(id) && !!books[id];
+              const letters = lettersOf(data.bookAcrostics[id]);
               const onlyText = verses.length === 1 ? texts[`${id}-1`] : undefined;
               return (
                 <li key={id} id={`line-${id}`} className={`book${isOpen || onlyText ? ' open' : ''}`}>
@@ -163,7 +157,7 @@ export const ReadView: React.FC<ReadViewProps> = ({ data, target, jump, hidden, 
                   <button type="button" className="row" aria-expanded={isOpen || !!onlyText} onClick={() => (verses.length === 1 ? toggleText(id, '1') : toggleBook(id))}>
                     <Phrase sections={sectionsOf(data.bookAcrostics[id], old)} /><span className="label">{book}</span>
                   </button>
-                  {onlyText && <ChapterText idPrefix={`verse-${id}-1`} label={book} letters={lettersOf(data.bookAcrostics[id])} blocks={onlyText} foundVerse={target?.bookId === id ? target.verse : undefined} onClose={() => toggleText(id, '1')} />}
+                  {onlyText && <ChapterText idPrefix={`verse-${id}-1`} label={book} letters={letters} words={verseWordsOf(books[id].chapters['1'], letters, old)} blocks={onlyText} foundVerse={target?.bookId === id ? target.verse : undefined} onClose={() => toggleText(id, '1')} />}
                   {isOpen && <a href={`#practice-${id}`} className="link practice-link">Practice chapters</a>}
                   {isOpen && (
                     <ol className="chapters">

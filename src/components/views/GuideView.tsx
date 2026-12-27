@@ -20,6 +20,7 @@ const SUBWORDS = [
 ];
 
 const CHOICES = [
+  ['How deep to go', 'Books, chapters, verse words or subwords', 'Goes down to verse words, which are written for only a few chapters so far'],
   ['Which translation', 'Its section breaks and verse numbers', 'Follows the ESV first, then the NLT'],
   ['Which order of books', 'Protestant, Catholic or Hebrew', 'Uses the Protestant order of 66 books'],
   ['Fit or flow', 'Every section covered, or a sentence that reads well', 'Balanced: more flow in the testament and book phrases, more fit in the chapter lines'],
@@ -37,6 +38,7 @@ const CONDITIONS = [
     goal: 'To make it easier to remember',
     items: [
       ['Plain words.', 'Use clear, common words, not academic ones.', 'Firm here.'],
+      ['A memorable verse word.', 'Choose what stands out in the verse and sets it apart from the verses around it. “Ark” is a good word for Joshua 6:6, where the priests are told to take up the ark.', 'Preferred here.'],
       ['Flow.', 'Phrases that sit next to each other read as one continuous thought.', 'Preferred here.'],
       ['No close repeats.', 'Avoid the same word, or the same run of letters, in phrases that sit near each other. Repeating on purpose is allowed when it helps memory: “Men choose Saul, but God chooses David.”', 'Strongly preferred here.']
     ]
@@ -55,8 +57,8 @@ const CONDITIONS = [
     goal: 'To make the next level possible',
     items: [
       ['No X.', 'Every X needs a line below it that starts with X, so use one only when that line is already found.', 'Strongly preferred here.'],
-      ['No hyphens in verse words.', 'Use “Stay,” not “Stay-near.”', 'Preferred here.'],
-      ['About three words to one.', 'Each subword stands for about three words of the verse, so the verse word stays short.', 'Strongly preferred here.']
+      ['No hyphens in verse words.', 'Use “Shepherd,” not “Shepherd-King.”', 'Preferred here.'],
+      ['About three words to one.', 'If you use subwords, each one stands for about three words of the verse. This limits how long the verse word can be.', 'Not used here.']
     ]
   }
 ];
@@ -108,11 +110,12 @@ export const GuideView: React.FC = () => {
           <Step level="Chapter" phrase={<><Mark>S</Mark>urely</>}>
             <p>That S begins the phrase for Psalm 23. The psalm has six verses, so this phrase has six letters. Verse 1 gets the first letter, S.</p>
           </Step>
-          <Step level="Verse" phrase="Stay">
-            <p>That S begins a single word for the verse. “Stay” is the word for verse 1.</p>
+          <Step level="Verse" phrase={<><Mark>S</Mark>hepherd</>}>
+            <p>That S begins a single word for the verse. “Shepherd” reminds you of verse 1, “The LORD is my shepherd; I shall not want.” The word can be any length.</p>
           </Step>
-          <Step level="Subwords">
-            <p>Each letter of “Stay” begins one more word, called a subword. Each subword stands for the next few words of the verse:</p>
+          <Step level="Subwords (optional)">
+            <p>A verse word reminds you what the verse is about. If you want to rebuild the verse word for word, you can add one more level. Each letter of the verse word then begins a smaller word, called a subword, that stands for the next few words of the verse.</p>
+            <p>The verse word has to be the right length for this, so “Shepherd” would be too long. “Stay” fits:</p>
             <table>
               <thead>
                 <tr>
@@ -129,10 +132,10 @@ export const GuideView: React.FC = () => {
                 ))}
               </tbody>
             </table>
-            <p>So if you remember “Stay,” you can rebuild the whole verse, in order.</p>
+            <p>Subwords follow the exact wording of one translation. Another translation would need its own.</p>
           </Step>
         </ol>
-        <p>You don’t have to go all the way down. A SHAMAR can stop at the books or the chapters and still be useful.</p>
+        <p>You don’t have to go all the way down. A SHAMAR can stop at the books, the chapters or the verse words and still be useful.</p>
         <a href="#PSA-23-1" className="btn main">Read Psalm 23:1</a>
       </Section>
 
@@ -144,10 +147,13 @@ export const GuideView: React.FC = () => {
           <Rule name="True summary.">Every phrase has to be a true summary of the whole block it stands for.</Rule>
         </ol>
         <p>A book with only one chapter has a phrase with one letter per verse. Obadiah has 21.</p>
-        <p>If you go all the way down to the verses, there are two more:</p>
+        <p>If you go down to the verses, there is one more:</p>
         <ol start={4} className="points">
-          <Rule name="One word per verse.">Each verse gets a single word, as “Stay” does for Psalm 23:1.</Rule>
-          <Rule name="The whole verse, in order.">Each letter of that word begins a subword, a smaller word that stands for the next few words of the verse. Together they go from the first word of the verse to the last. Nothing is skipped, and nothing is covered twice.</Rule>
+          <Rule name="One word per verse.">Each verse gets a single word that begins with its letter and is true to the verse. It can be any length, and it doesn’t have to appear in the verse.</Rule>
+        </ol>
+        <p>If you add subwords, there is another:</p>
+        <ol start={5} className="points">
+          <Rule name="The whole verse, in order.">Each letter of the verse word begins a subword that stands for the next few words of the verse. Together they go from the first word of the verse to the last. Nothing is skipped, and nothing is covered twice.</Rule>
         </ol>
       </Section>
 
