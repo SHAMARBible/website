@@ -43,7 +43,9 @@ export const InteractiveAcrostic: React.FC<InteractiveAcrosticProps> = ({
     return () => clearTimeout(timer);
   }, [tappedIdx]);
 
-  const sections = text.split(',');
+  // A | in a phrase marks a section break and puts each section on its own row, with a short
+  // line between them. Commas are ordinary punctuation.
+  const sections = text.split('|');
   const totalLetters = text.replace(/[^A-Za-z]/g, '').length;
   let globalLetterIdx = 0;
 
@@ -51,8 +53,8 @@ export const InteractiveAcrostic: React.FC<InteractiveAcrosticProps> = ({
     <>
       {sections.map((section, sIdx) => (
         <React.Fragment key={sIdx}>
-          {sIdx > 0 && <span className="text-orange-300/60 font-light text-xl sm:text-2xl md:text-4xl mx-0.5 sm:mx-1 md:mx-3 select-none">|</span>}
-          <div className="flex flex-wrap justify-center gap-x-0.5 sm:gap-x-1 md:gap-x-3 gap-y-3 sm:gap-y-4 md:gap-y-6">
+          {sIdx > 0 && <span aria-hidden="true" className="basis-full flex justify-center py-1 md:py-2"><span className="w-10 md:w-16 h-0.5 rounded-full bg-orange-400/60" /></span>}
+          <div className="flex flex-wrap justify-center gap-x-1.5 sm:gap-x-2 md:gap-x-3 gap-y-3 sm:gap-y-4 md:gap-y-6">
             {section.trim().split(' ').map((word, wIdx) => (
               <span key={wIdx} className={`flex ${textClass}`}>
                 {word.split('').map((char, cIdx) => {

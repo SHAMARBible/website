@@ -12,10 +12,12 @@ import { TestamentView } from './components/views/TestamentView';
 import { BookView } from './components/views/BookView';
 import { ChapterView } from './components/views/ChapterView';
 import { VerseView } from './components/views/VerseView';
+import { GuideView } from './components/views/GuideView';
 
 export default function App() {
   const { targetBookId, targetChapter, targetVerse, explorationMode, setExplorationMode } = useAppContext();
-  const [currentStep, setCurrentStep] = useState(0);
+  // A link that ends in #guide opens the guide first.
+  const [currentStep, setCurrentStep] = useState(() => window.location.hash === '#guide' ? 6 : 0);
   const [presentationMode, setPresentationMode] = useState(false);
   const [showAcrosticBreadcrumbs, setShowAcrosticBreadcrumbs] = useState(false);
   const [hoveredLevel, setHoveredLevel] = useState<string | null>(null);
@@ -111,6 +113,12 @@ export default function App() {
                 ${currentStep === 5 ? 'bg-orange-100/90 text-orange-800 border-orange-300 font-bold' : 'bg-white/50 border-white/60 text-slate-600'}`}>
               Verse
             </button>
+            <button
+              onClick={() => handleTopMenuClick(6)}
+              className={`cursor-pointer hover:text-orange-600 transition-colors px-2 py-1 md:px-3 md:py-1.5 rounded-full border shadow-sm backdrop-blur-sm shrink-0 whitespace-nowrap
+                ${currentStep === 6 ? 'bg-orange-100/90 text-orange-800 border-orange-300 font-bold' : 'bg-white/50 border-white/60 text-slate-600'}`}>
+              Guide
+            </button>
           </div>
 
           {/* Center: The Global Settings Modal acts as the App Title Dropdown now */}
@@ -143,6 +151,7 @@ export default function App() {
           <BookView isActive={currentStep === 3} showAcrosticBreadcrumbs={showAcrosticBreadcrumbs} hoveredLevel={hoveredLevel} setHoveredLevel={setHoveredLevel} goToStep={goToStep} />
           <ChapterView isActive={currentStep === 4} showAcrosticBreadcrumbs={showAcrosticBreadcrumbs} hoveredLevel={hoveredLevel} setHoveredLevel={setHoveredLevel} goToStep={goToStep} />
           <VerseView isActive={currentStep === 5} showAcrosticBreadcrumbs={showAcrosticBreadcrumbs} hoveredLevel={hoveredLevel} setHoveredLevel={setHoveredLevel} goToStep={goToStep} />
+          <GuideView isActive={currentStep === 6} goToStep={goToStep} />
         </main>
 
 

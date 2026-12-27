@@ -14,7 +14,23 @@ if (!SHEET_ID) {
   throw new Error("SHAMAR_SHEET_ID environment variable is missing in .env");
 }
 
-const getCsvUrl = (sheet) => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${sheet}`;
+// The tabs to read. When a new version of the tabs is made, change the names here.
+const TABS = { books: "Books V2", OT: "OT V2", NT: "NT V2" };
+
+const getCsvUrl = (sheet) => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheet)}`;
+
+// Columns are found by their heading in row 1, so columns can be added or moved in the sheet. Google
+// sends the first tab when a tab name is wrong, with no error, so a missing heading also catches that.
+const columnsOf = (tab, header, names) => {
+  const found = {};
+  for (const [key, name] of Object.entries(names)) {
+    found[key] = header.findIndex(h => h.trim().toLowerCase() === name.toLowerCase());
+    if (found[key] === -1) throw new Error(`The "${tab}" tab has no "${name}" column. Check the tab name in TABS and the headings in row 1.`);
+  }
+  return found;
+};
+
+const lettersOf = (text) => text.toUpperCase().replace(/[^A-Z]/g, "");
 
 async function fetchCsv(sheet) {
   console.log(`📡 Fetching ${sheet} tab...`);
@@ -41,18 +57,21 @@ const nameToId = {
   "1 John": "1JN", "2 John": "2JN", "3 John": "3JN", "Jude": "JUD", "Revelation": "REV"
 };
 
+const ONE_CHAPTER = new Set(["OBA", "PHM", "2JN", "3JN", "JUD"]);
+
 async function main() {
   if (!fs.existsSync(DEST_DIR)) fs.mkdirSync(DEST_DIR, { recursive: true });
   if (!fs.existsSync(BOOKS_DEST_DIR)) fs.mkdirSync(BOOKS_DEST_DIR, { recursive: true });
 
   // 1. Fetch data
-  const booksCsv = await fetchCsv("Books");
-  const otCsv = await fetchCsv("OT");
-  const ntCsv = await fetchCsv("NT");
+  const booksCsv = await fetchCsv(TABS.books);
+  const otCsv = await fetchCsv(TABS.OT);
+  const ntCsv = await fetchCsv(TABS.NT);
 
   // 2. Parse Testaments & Books Acrostics from 'Books' Tab
   console.log(`🧩 Parsing Books summary tab...`);
   const booksData = parse(booksCsv, { skip_empty_lines: true });
+  const bookCols = columnsOf(TABS.books, booksData[0], { name: "Book", acrostic: "Acrostic" });
   
   const testaments = {
     meta: {
@@ -71,8 +90,8 @@ async function main() {
   let currentTestamentId = null;
   for (let i = 1; i < booksData.length; i++) {
     const row = booksData[i];
-    const nameCol = (row[0] || "").trim();
-    const acrosticCol = (row[2] || "").trim();
+    const nameCol = (row[bookCols.name] || "").trim();
+    const acrosticCol = (row[bookCols.acrostic] || "").trim();
 
     if (nameCol.toUpperCase() === "OLD TESTAMENT") {
       currentTestamentId = "OT";
@@ -97,16 +116,24 @@ async function main() {
   }
 
   // 3. Process Chapters and Verses (OT and NT Tabs)
+  // Chapter lines that do not fit their book's phrase. They are still written, and listed at the end.
+  const problems = { "wrong first letter": {}, "wrong length": {}, "blank": {} };
+  const note = (kind, bookId, chapter) => (problems[kind][bookId] ??= []).push(chapter);
+
   const processTestamentTab = (tabName, csvData) => {
     console.log(`🧩 Parsing ${tabName} tab...`);
     const data = parse(csvData, { skip_empty_lines: true });
+
+    const cols = columnsOf(tabName, data[0], {
+      book: "Book / Ch 1", chapter: "Ch", verseCount: "Vs Ct", acrostic: "Meta-Mnemonic", phrase: "Chapter Phrase", firstVerse: "v. 1"
+    });
 
     let currentBookId = null;
 
     for (let i = 1; i < data.length; i++) {
       const row = data[i];
-      const bookNameRaw = (row[0] || "").trim();
-      const chapterNumRaw = (row[1] || "").trim();
+      const bookNameRaw = (row[cols.book] || "").trim();
+      const chapterNumRaw = (row[cols.chapter] || "").trim();
       
       // If column A has a name, update context
       if (bookNameRaw && nameToId[bookNameRaw]) {
@@ -116,8 +143,18 @@ async function main() {
       // If B has a chapter number, it's a chapter row
       if (chapterNumRaw && parseInt(chapterNumRaw) > 0 && currentBookId) {
         const chapterNum = parseInt(chapterNumRaw).toString();
-        const chapterAcrostic = (row[3] || "").trim();
-        const chapterPhrase = (row[8] || "").trim(); // Col I
+        const chapterAcrostic = (row[cols.acrostic] || "").trim();
+        const chapterPhrase = (row[cols.phrase] || "").trim();
+        const verseCount = parseInt(row[cols.verseCount], 10) || 0;
+
+        // A one-chapter book's phrase counts verses, so its chapter line is the same phrase.
+        const bookLetters = lettersOf(finalBooks[currentBookId].acrostic);
+        const chapterLetters = lettersOf(chapterAcrostic);
+        const oneChapter = ONE_CHAPTER.has(currentBookId);
+        const wanted = oneChapter ? bookLetters[0] : bookLetters[parseInt(chapterNum, 10) - 1];
+        if (!chapterLetters) note("blank", currentBookId, chapterNum);
+        else if (chapterLetters[0] !== wanted) note("wrong first letter", currentBookId, chapterNum);
+        else if (chapterLetters.length !== verseCount) note("wrong length", currentBookId, chapterNum);
 
         if (!finalBooks[currentBookId].chapters) {
           finalBooks[currentBookId].chapters = {};
@@ -125,10 +162,10 @@ async function main() {
 
         const verses = {};
 
-        // Verses start at Col J (idx 9)
-        // Let's iterate outward to grab all verses defined
+        // Verses run from the "v. 1" column, one column each, up to the chapter's number of verses.
         let verseCounter = 1;
-        for (let colIdx = 9; colIdx < row.length; colIdx++) {
+        const lastCol = Math.min(row.length, cols.firstVerse + verseCount);
+        for (let colIdx = cols.firstVerse; colIdx < lastCol; colIdx++) {
            const cellContent = (row[colIdx] || "").trim();
            if (!cellContent) {
              // Empty cell, we should still register the verse structure if it has a count?
@@ -198,8 +235,8 @@ async function main() {
     }
   };
 
-  processTestamentTab("OT", otCsv);
-  processTestamentTab("NT", ntCsv);
+  processTestamentTab(TABS.OT, otCsv);
+  processTestamentTab(TABS.NT, ntCsv);
 
   // 4. Write data natively
   fs.writeFileSync(path.join(DEST_DIR, 'testaments.json'), JSON.stringify(testaments, null, 2));
@@ -211,6 +248,13 @@ async function main() {
   }
 
   console.log(`✅ Success! Wrote ${booksWritten} book datasets from Google Sheets.`);
+
+  for (const [kind, byBook] of Object.entries(problems)) {
+    const count = Object.values(byBook).flat().length;
+    if (!count) continue;
+    console.log(`\n⚠️  Chapter lines, ${kind}: ${count}`);
+    for (const [id, chapters] of Object.entries(byBook)) console.log(`   ${id}: ${chapters.join(", ")}`);
+  }
 }
 
 main().catch(err => {

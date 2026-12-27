@@ -81,6 +81,8 @@ export interface TestamentGroup {
   books: string[];
 }
 
+// The words of each testament's phrase, over the books they cover. Each group needs one letter for
+// every book in it. When a testament phrase changes in the sheet, change its words here too.
 export const NT_GROUPS: TestamentGroup[] = [
   {
     words: "JESUS",
@@ -88,12 +90,12 @@ export const NT_GROUPS: TestamentGroup[] = [
     books: ["MAT", "MRK", "LUK", "JHN", "ACT"]
   },
   {
-    words: "GAVE US NEW LIFE",
+    words: "HAS COME TO LEAD",
     description: "Paul's Epistles (The Church Age)",
     books: ["ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM"]
   },
   {
-    words: "ETERNALLY",
+    words: "US TO GLORY",
     description: "General Epistles & Revelation (The Future)",
     books: ["HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"]
   }
@@ -101,19 +103,24 @@ export const NT_GROUPS: TestamentGroup[] = [
 
 export const OT_GROUPS: TestamentGroup[] = [
   {
-    words: "IN THE HISTORY BOOKS",
-    description: "Law & History (The Foundation)",
-    books: ["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST"]
+    words: "IN THE",
+    description: "Law (The Foundation)",
+    books: ["GEN", "EXO", "LEV", "NUM", "DEU"]
   },
   {
-    words: "TRULY",
-    description: "Poetry & Wisdom (The Heart)",
-    books: ["JOB", "PSA", "PRO", "ECC", "SNG"]
+    words: "PROMISED LAND",
+    description: "History (The Kingdom)",
+    books: ["JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST"]
   },
   {
-    words: "WE SEE A PERFECT PLAN",
-    description: "Prophets (The Vision)",
-    books: ["ISA", "JER", "LAM", "EZK", "DAN", "HOS", "JOL", "AMO", "OBA", "JON", "MIC", "NAM", "HAB", "ZEP", "HAG", "ZEC", "MAL"]
+    words: "WE AWAIT THE",
+    description: "Wisdom & Major Prophets (The Heart & Vision)",
+    books: ["JOB", "PSA", "PRO", "ECC", "SNG", "ISA", "JER", "LAM", "EZK", "DAN"]
+  },
+  {
+    words: "DAY OF THE LORD",
+    description: "Minor Prophets (The Hope)",
+    books: ["HOS", "JOL", "AMO", "OBA", "JON", "MIC", "NAM", "HAB", "ZEP", "HAG", "ZEC", "MAL"]
   }
 ];
 
