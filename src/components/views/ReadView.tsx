@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { fetchBookAcrostics, type BookAcrostic, type ChapterAcrostic, type TestamentsData } from '../../api/acrosticFetcher';
 import { fetchChapterText, type TextBlock } from '../../api/bibleText';
 import { BIBLE_BOOKS, BIBLE_BOOK_ORDER } from '../../data/metadata/bibleBooks';
+import { groupNote } from '../../data/metadata/groupNotes';
 import { isOldTestament, lettersOf, sectionsOf } from '../../lib/phrases';
 import { ChapterText } from '../shared/ChapterText';
 import { Phrase } from '../shared/Phrase';
@@ -27,6 +28,18 @@ const verseWordsOf = (chapter: ChapterAcrostic, letters: string, oldTestament: b
     .filter(([, word]) => /^[a-z’'-]*[a-z]$/i.test(word));
   if (words.some(([verse, word]) => lettersOf(word)[0] !== letters[Number(verse) - 1])) return {};
   return Object.fromEntries(words.map(([verse, word]) => [verse, sectionsOf(word, oldTestament)[0]]));
+};
+
+/** The words of a testament's phrase, each at the place of the book its first letter belongs to. */
+const wordStartsOf = (phrase: string): Record<number, string> => {
+  const starts: Record<number, string> = {};
+  let at = 0;
+  phrase.split(/\s+/).forEach(word => {
+    const count = lettersOf(word).length;
+    if (count) starts[at] = word;
+    at += count;
+  });
+  return starts;
 };
 
 interface ChapterProps {
@@ -131,47 +144,57 @@ export const ReadView: React.FC<ReadViewProps> = ({ data, target, jump, hidden, 
 
   return (
     <div hidden={hidden} className={seen ? 'seen' : undefined}>
-      {TESTAMENTS.map(({ key, name, books: ids }) => (
-        <section key={key} className={`testament ${key.toLowerCase()}`}>
-          <p className="label">{name}</p>
-          <h1>{sectionsOf(data.testaments[key].acrostic, key === 'OT').join(' ')}</h1>
-          {key === 'OT' && (
-            <>
-              <p className="how">This is the whole Bible, told in one line for each book. Read down the thread. The blue letters spell the line above, one letter for each book. Open a book, and its letters do the same for its chapters. Open a chapter to read it.</p>
-              <div className="depth">
-                <button type="button" onClick={openAll} disabled={busy}>{busy ? 'Opening…' : 'Open every chapter'}</button>
-                <button type="button" onClick={() => { setOpen(new Set()); setTexts({}); }}>Close them all</button>
-              </div>
-            </>
-          )}
-          <ol className="thread">
-            {ids.map(id => {
-              const { name: book, verses } = BIBLE_BOOKS[id];
-              const old = isOldTestament(id);
-              const isOpen = open.has(id) && !!books[id];
-              const letters = lettersOf(data.bookAcrostics[id]);
-              const onlyText = verses.length === 1 ? texts[`${id}-1`] : undefined;
-              return (
-                <li key={id} id={`line-${id}`} className={`book${isOpen || onlyText ? ' open' : ''}`}>
-                  {/* A one-chapter book has a letter for each verse, so it opens straight to its text. */}
-                  <button type="button" className="row" aria-expanded={isOpen || !!onlyText} onClick={() => (verses.length === 1 ? toggleText(id, '1') : toggleBook(id))}>
-                    <Phrase sections={sectionsOf(data.bookAcrostics[id], old)} /><span className="label">{book}</span>
-                  </button>
-                  {onlyText && <ChapterText idPrefix={`verse-${id}-1`} label={book} letters={letters} words={verseWordsOf(books[id].chapters['1'], letters, old)} blocks={onlyText} foundVerse={target?.bookId === id ? target.verse : undefined} onClose={() => toggleText(id, '1')} />}
-                  {isOpen && <a href={`#practice-${id}`} className="link practice-link">Practice chapters</a>}
-                  {isOpen && (
-                    <ol className="chapters">
-                      {Object.entries(books[id].chapters).map(([number, chapter]) => (
-                        <Chapter key={number} bookId={id} number={number} chapter={chapter} text={texts[`${id}-${number}`]} target={target} onToggle={() => toggleText(id, number)} />
-                      ))}
-                    </ol>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      ))}
+      {TESTAMENTS.map(({ key, name, books: ids }) => {
+        const phrase = sectionsOf(data.testaments[key].acrostic, key === 'OT').join(' ');
+        const wordStarts = wordStartsOf(phrase);
+        return (
+          <section key={key} className={`testament ${key.toLowerCase()}`}>
+            <p className="label">{name}</p>
+            <h1>{phrase}</h1>
+            {key === 'OT' && (
+              <>
+                <p className="how">This is the whole Bible, told in one line for each book. Read down the thread. The blue letters spell the line above, one letter for each book. Open a book, and its letters do the same for its chapters. Open a chapter to read it.</p>
+                <div className="depth">
+                  <button type="button" onClick={openAll} disabled={busy}>{busy ? 'Opening…' : 'Open every chapter'}</button>
+                  <button type="button" onClick={() => { setOpen(new Set()); setTexts({}); }}>Close them all</button>
+                </div>
+              </>
+            )}
+            {key === 'NT' && (
+              <p className="how">The Old Testament ends still waiting for the Day of the LORD. The New Testament speaks of two comings. “Jesus has come” is the first. “To lead us to glory” looks ahead to the second, and it begins at Thessalonians, where his return becomes a main theme.</p>
+            )}
+            <ol className="thread">
+              {ids.map((id, place) => {
+                const { name: book, verses } = BIBLE_BOOKS[id];
+                const old = isOldTestament(id);
+                const isOpen = open.has(id) && !!books[id];
+                const letters = lettersOf(data.bookAcrostics[id]);
+                const onlyText = verses.length === 1 ? texts[`${id}-1`] : undefined;
+                return (
+                  <React.Fragment key={id}>
+                    {wordStarts[place] && <li className="word-start"><span>{wordStarts[place]}</span> <span className="note">{groupNote(id, wordStarts[place])}</span></li>}
+                    <li id={`line-${id}`} className={`book${isOpen || onlyText ? ' open' : ''}`}>
+                      {/* A one-chapter book has a letter for each verse, so it opens straight to its text. */}
+                      <button type="button" className="row" aria-expanded={isOpen || !!onlyText} onClick={() => (verses.length === 1 ? toggleText(id, '1') : toggleBook(id))}>
+                        <Phrase sections={sectionsOf(data.bookAcrostics[id], old)} /><span className="label">{book}</span>
+                      </button>
+                      {onlyText && <ChapterText idPrefix={`verse-${id}-1`} label={book} letters={letters} words={verseWordsOf(books[id].chapters['1'], letters, old)} blocks={onlyText} foundVerse={target?.bookId === id ? target.verse : undefined} onClose={() => toggleText(id, '1')} />}
+                      {isOpen && <a href={`#practice-${id}`} className="link practice-link">Practice chapters</a>}
+                      {isOpen && (
+                        <ol className="chapters">
+                          {Object.entries(books[id].chapters).map(([number, chapter]) => (
+                            <Chapter key={number} bookId={id} number={number} chapter={chapter} text={texts[`${id}-${number}`]} target={target} onToggle={() => toggleText(id, number)} />
+                          ))}
+                        </ol>
+                      )}
+                    </li>
+                  </React.Fragment>
+                );
+              })}
+            </ol>
+          </section>
+        );
+      })}
       {failed && <p className="notice" role="alert">That couldn’t load. Check your connection and try again.</p>}
     </div>
   );
