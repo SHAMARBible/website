@@ -74,6 +74,25 @@ button.row:hover .line { text-decoration: underline; text-decoration-color: var(
 .verses { margin: 8px 0 14px; }
 .verses li { grid-template-columns: 28px 130px minmax(0, 1fr); font-size: 18px; }
 .verses em { color: var(--soft); }
+.open-text:hover .line { text-decoration: underline; text-decoration-color: var(--thread-soft); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+/* A chapter's text, with the letters of its line down the side. */
+.text { grid-column: 1 / -1; max-width: 700px; margin: 12px 0 30px; }
+.verse { display: grid; grid-template-columns: 34px 26px minmax(0, 1fr); gap: 0 12px; align-items: baseline; padding: 4px 0; border-radius: 4px; scroll-margin: 130px; }
+.verse .letter { font-size: 23px; line-height: 1; font-weight: 700; text-align: right; color: var(--thread); }
+.verse .label { text-align: right; font-variant-numeric: tabular-nums; }
+.verse p { font-size: 19px; line-height: 1.55; }
+.verse.found { background: var(--wash); box-shadow: 0 0 0 3px var(--wash); }
+.text-line { display: block; }
+.missing { color: var(--soft); font-style: italic; }
+.text .heading, .text .subtitle, .text .source { margin-left: 84px; }
+.text .heading { margin-top: 24px; margin-bottom: 4px; font-family: var(--sans); font-size: 18px; font-weight: 700; }
+.text > .heading:first-child { margin-top: 4px; }
+.text .subtitle { font-style: italic; color: var(--soft); }
+.text .source { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 18px; text-align: left; }
+.text .source a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.text .source button { font-weight: 700; color: var(--thread); }
+.book > .text { margin-left: -4px; }
 .notice { position: fixed; bottom: 24px; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100vw - 36px); padding: 12px 20px; font-family: var(--sans); font-size: 17px; background: var(--ink); color: var(--linen); border-radius: 6px; }
 
 /* Practice. */
@@ -146,6 +165,10 @@ button.row:hover .line { text-decoration: underline; text-decoration-color: var(
   .chapters { padding-left: 8px; }
   .chapters li { grid-template-columns: 26px minmax(0, 1fr); gap: 0 10px; scroll-margin-top: 150px; }
   .verses { margin-left: -36px; }
+  .verse { grid-template-columns: 26px 22px minmax(0, 1fr); gap: 0 9px; scroll-margin: 150px; }
+  .verse .letter { font-size: 21px; }
+  .verse p { font-size: 18px; }
+  .text .heading, .text .subtitle, .text .source { margin-left: 66px; }
   .verses li { grid-template-columns: 26px 84px minmax(0, 1fr); font-size: 17px; }
   .practice { padding-top: 40px; }
   .card { padding: 26px 22px 24px; }

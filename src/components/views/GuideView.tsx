@@ -133,7 +133,7 @@ export const GuideView: React.FC = () => {
           </Step>
         </ol>
         <p>You don’t have to go all the way down. A SHAMAR can stop at the books or the chapters and still be useful.</p>
-        <a href="#PSA-23" className="btn main">Find Psalm 23 yourself</a>
+        <a href="#PSA-23-1" className="btn main">Read Psalm 23:1</a>
       </Section>
 
       <Section id="guide-rules" title="Rules every SHAMAR follows">

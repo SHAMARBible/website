@@ -5,6 +5,7 @@ import { isOldTestament, sentenceOf } from './phrases';
 export interface SearchEntry {
   bookId: string;
   chapter?: string;
+  verse?: string;
   where: string;
   text: string;
 }
@@ -41,13 +42,18 @@ const bookMatches = (bookId: string, typed: string) => {
 
 /** Finds a book ("ruth"), a chapter ("gen 27", "john 3:16"), or any words in a line ("shepherd"). */
 export const search = (entries: SearchEntry[], query: string): SearchEntry[] => {
-  const reference = query.trim().match(/^(\d?\s*[a-z][a-z ]*?)\s*(?:(\d+)(?::\d*)?)?$/i);
+  const reference = query.trim().match(/^(\d?\s*[a-z][a-z ]*?)\s*(?:(\d+)(?:\s*:\s*(\d+)?)?)?$/i);
   const typed = reference ? squash(reference[1]) : '';
-  const chapter = reference?.[2];
-  const byReference = typed ? entries.filter(e => {
-    if (!bookMatches(e.bookId, typed)) return false;
-    const oneChapter = BIBLE_BOOKS[e.bookId].verses.length === 1;
-    return chapter && !oneChapter ? e.chapter === chapter : !e.chapter && (!chapter || chapter === '1');
+  const byReference = typed ? entries.flatMap((e): SearchEntry[] => {
+    if (!bookMatches(e.bookId, typed)) return [];
+    const { name, verses } = BIBLE_BOOKS[e.bookId];
+    let [, , chapter, verse] = reference!;
+    // "Jude 5" means verse 5, because Jude has only one chapter.
+    if (verses.length === 1 && chapter && !verse && chapter !== '1') [chapter, verse] = ['1', chapter];
+    const inBook = verses.length === 1 ? (!chapter || chapter === '1') : e.chapter === chapter;
+    if (!inBook) return [];
+    if (!verse) return [e];
+    return Number(verse) >= 1 && Number(verse) <= verses[Number(chapter) - 1] ? [{ ...e, chapter, verse, where: `${name} ${chapter}:${verse}` }] : [];
   }) : [];
   // Matches from the start of a word, so "ruth" does not find "truth".
   const plain = (text: string) => ` ${text.toLowerCase().replace(/’/g, "'").replace(/[^a-z']+/g, ' ')}`;

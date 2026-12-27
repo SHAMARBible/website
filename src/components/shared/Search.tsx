@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { loadIndex, search, type SearchEntry } from '../../lib/search';
 
-export const Search: React.FC<{ onSelect: (bookId: string, chapter?: string) => void }> = ({ onSelect }) => {
+export const Search: React.FC<{ onSelect: (hit: SearchEntry) => void }> = ({ onSelect }) => {
   const [query, setQuery] = useState('');
   const [hits, setHits] = useState<SearchEntry[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -28,7 +28,7 @@ export const Search: React.FC<{ onSelect: (bookId: string, chapter?: string) => 
   const choose = (hit: SearchEntry) => {
     close();
     setQuery('');
-    onSelect(hit.bookId, hit.chapter);
+    onSelect(hit);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -46,7 +46,7 @@ export const Search: React.FC<{ onSelect: (bookId: string, chapter?: string) => 
   return (
     <div className="find">
       <input
-        type="search" value={query} placeholder="Find a chapter or a word" aria-label="Find a chapter or a word" autoComplete="off"
+        type="search" value={query} placeholder="Find a verse or a word" aria-label="Find a verse or a word" autoComplete="off"
         role="combobox" aria-expanded={!!hits} aria-controls="hits" aria-autocomplete="list" aria-activedescendant={hits?.length ? `hit-${active}` : undefined}
         onChange={e => run(e.target.value)} onFocus={() => { if (query) run(query); }} onBlur={close} onKeyDown={onKeyDown}
       />
@@ -62,7 +62,7 @@ export const Search: React.FC<{ onSelect: (bookId: string, chapter?: string) => 
           </ul>
           {!hits.length && (
             <p className="label" role="status">
-              {failed ? 'The lines couldn’t load. Check your connection and try again.' : 'Nothing matches. Try a book and chapter, like Genesis 27, or a word, like shepherd.'}
+              {failed ? 'The lines couldn’t load. Check your connection and try again.' : 'Nothing matches. Try a chapter or verse, like John 3:16, or a word, like shepherd.'}
             </p>
           )}
         </div>
