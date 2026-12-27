@@ -61,7 +61,15 @@ const Chapter: React.FC<ChapterProps> = ({ bookId, number, chapter, text, target
   );
 };
 
-export const ReadView: React.FC<{ data: TestamentsData; target: Target | null; hidden: boolean }> = ({ data, target, hidden }) => {
+interface ReadViewProps {
+  data: TestamentsData;
+  target: Target | null;
+  jump: boolean; // go to the target, rather than back to where the reader was
+  hidden: boolean;
+  seen: boolean; // the thread is drawn once, not every time the reader comes back
+}
+
+export const ReadView: React.FC<ReadViewProps> = ({ data, target, jump, hidden, seen }) => {
   const [books, setBooks] = useState<Record<string, BookAcrostic>>({});
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [texts, setTexts] = useState<Record<string, TextBlock[]>>({}); // the open chapters, by "PSA-23"
@@ -112,7 +120,7 @@ export const ReadView: React.FC<{ data: TestamentsData; target: Target | null; h
 
   // Go to a place that was searched for, or that the address names. A verse opens its chapter's text.
   useEffect(() => {
-    if (!target) return;
+    if (!target || !jump) return;
     const { bookId, chapter, verse } = target;
     let current = true;
     const show = async () => {
@@ -126,10 +134,10 @@ export const ReadView: React.FC<{ data: TestamentsData; target: Target | null; h
     };
     show().catch(() => setFailed(true));
     return () => { current = false; };
-  }, [target, openBooks, openText]);
+  }, [target, jump, openBooks, openText]);
 
   return (
-    <div hidden={hidden}>
+    <div hidden={hidden} className={seen ? 'seen' : undefined}>
       {TESTAMENTS.map(({ key, name, books: ids }) => (
         <section key={key} className={`testament ${key.toLowerCase()}`}>
           <p className="label">{name}</p>
@@ -156,6 +164,7 @@ export const ReadView: React.FC<{ data: TestamentsData; target: Target | null; h
                     <Phrase sections={sectionsOf(data.bookAcrostics[id], old)} /><span className="label">{book}</span>
                   </button>
                   {onlyText && <ChapterText idPrefix={`verse-${id}-1`} label={book} letters={lettersOf(data.bookAcrostics[id])} blocks={onlyText} foundVerse={target?.bookId === id ? target.verse : undefined} onClose={() => toggleText(id, '1')} />}
+                  {isOpen && <a href={`#practice-${id}`} className="link practice-link">Practice chapters</a>}
                   {isOpen && (
                     <ol className="chapters">
                       {Object.entries(books[id].chapters).map(([number, chapter]) => (
