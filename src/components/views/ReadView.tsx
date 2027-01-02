@@ -68,7 +68,7 @@ const Chapter: React.FC<ChapterProps> = ({ bookId, number, chapter, text, target
       <div>
         <button type="button" className="open-text" aria-expanded={!!text} onClick={onToggle}><Phrase sections={sectionsOf(chapter.acrostic, old)} /></button>
       </div>
-      {text && <ChapterText idPrefix={`verse-${bookId}-${number}`} label={`${BIBLE_BOOKS[bookId].name} ${number}`} letters={letters} words={verseWordsOf(chapter, letters, old)} blocks={text} foundVerse={found ? target.verse : undefined} onClose={onToggle} />}
+      {text && <ChapterText idPrefix={`verse-${bookId}-${number}`} label={`${BIBLE_BOOKS[bookId].name} ${number}`} letters={letters} words={verseWordsOf(chapter, letters, old)} verses={chapter.verses} blocks={text} foundVerse={found ? target.verse : undefined} onClose={onToggle} />}
     </li>
   );
 };
@@ -160,9 +160,13 @@ export const ReadView: React.FC<ReadViewProps> = ({ data, target, jump, hidden, 
       {TESTAMENTS.map(({ key, name, books: ids }) => {
         const phrase = sectionsOf(data.testaments[key].acrostic, key === 'OT').join(' ');
         const wordStarts = wordStartsOf(phrase);
+        const other = TESTAMENTS.find(t => t.key !== key)!;
         return (
-          <section key={key} className={`testament ${key.toLowerCase()}`}>
-            <p className="label">{name}</p>
+          <section key={key} id={`testament-${key}`} className={`testament ${key.toLowerCase()}`}>
+            <p className="label">
+              {name}
+              <button type="button" className="link" onClick={() => document.getElementById(`testament-${other.key}`)?.scrollIntoView()}>Go to the {other.name}</button>
+            </p>
             <h1>{phrase}</h1>
             {key === 'OT' && (
               <>
@@ -192,7 +196,7 @@ export const ReadView: React.FC<ReadViewProps> = ({ data, target, jump, hidden, 
                       <button type="button" className="row" aria-expanded={isOpen || !!onlyText} onClick={() => (verses.length === 1 ? toggleText(id, '1') : toggleBook(id))}>
                         <Phrase sections={sectionsOf(data.bookAcrostics[id], old)} /><span className="label">{book}</span>
                       </button>
-                      {onlyText && <ChapterText idPrefix={`verse-${id}-1`} label={book} letters={letters} words={verseWordsOf(books[id].chapters['1'], letters, old)} blocks={onlyText} foundVerse={target?.bookId === id ? target.verse : undefined} onClose={() => toggleText(id, '1')} />}
+                      {onlyText && <ChapterText idPrefix={`verse-${id}-1`} label={book} letters={letters} words={verseWordsOf(books[id].chapters['1'], letters, old)} verses={books[id].chapters['1'].verses} blocks={onlyText} foundVerse={target?.bookId === id ? target.verse : undefined} onClose={() => toggleText(id, '1')} />}
                       {isOpen && <a href={`#practice-${id}`} className="link practice-link">Practice chapters</a>}
                       {isOpen && (
                         <ol className="chapters">

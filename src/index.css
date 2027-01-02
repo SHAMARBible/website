@@ -45,6 +45,7 @@ h1 { font-weight: 400; text-wrap: balance; }
 
 /* Read. */
 .testament { padding-top: 72px; }
+.testament > .label { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; }
 .testament h1 { margin-top: 6px; max-width: 17ch; font-size: clamp(40px, 7.2vw, 84px); line-height: 1.04; letter-spacing: -.015em; }
 .testament.nt h1 { max-width: 15ch; }
 .how { max-width: 56ch; margin-top: 22px; }
@@ -77,13 +78,15 @@ button.row:hover .line { text-decoration: underline; text-decoration-color: var(
 .practice-link { float: right; margin: 10px 0 10px 32px; font-size: 16px; }
 .chapters { margin: 4px 0 30px; padding: 4px 0 4px 26px; border-left: 2px solid var(--thread-soft); }
 .chapters li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px; padding: 4px 0; scroll-margin-top: 110px; border-radius: 4px; }
-.chapters .label { text-align: right; font-variant-numeric: tabular-nums; line-height: 28px; }
-.chapters .line { font-size: 20px; line-height: 1.4; }
+.chapters .label { text-align: right; font-variant-numeric: tabular-nums; line-height: 31px; }
+.chapters .line { font-size: 23px; line-height: 1.35; }
 .chapters .found { background: var(--wash); box-shadow: 0 0 0 8px var(--wash); }
 .open-text:hover .line { text-decoration: underline; text-decoration-color: var(--thread-soft); text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 /* A chapter's text, with the letters of its line down the side. */
 .text { grid-column: 1 / -1; max-width: 700px; margin: 12px 0 30px; }
+/* Under a chapter it is set in, on a branch of its own, so its verses don't look like more chapters. */
+.chapters .text { margin-left: 46px; padding-left: 10px; border-left: 1px solid var(--thread-soft); }
 .verse { display: grid; grid-template-columns: 34px 26px minmax(0, 1fr); gap: 0 12px; align-items: baseline; padding: 4px 0; border-radius: 4px; scroll-margin: 130px; }
 .verse .letter { font-size: 23px; line-height: 1; font-weight: 700; text-align: right; color: var(--thread); }
 .verse .label { text-align: right; font-variant-numeric: tabular-nums; }
@@ -94,7 +97,13 @@ button.row:hover .line { text-decoration: underline; text-decoration-color: var(
 .with-words .verse { grid-template-columns: 34px 128px minmax(0, 1fr); }
 .with-words .verse .label { order: -1; }
 .with-words .letter { text-align: left; }
-.word { font-size: 20px; line-height: 1.2; }
+.word { font-size: 19px; line-height: 1.2; }
+button.word { justify-self: start; margin: -7px 0; padding: 7px 0; text-decoration: underline dotted var(--thread); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+button.word:hover, button.word[aria-expanded="true"] { text-decoration-style: solid; text-decoration-thickness: 1px; }
+/* A verse split by its subwords. */
+.parts > div { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 0 14px; align-items: baseline; padding: 2px 0; }
+.parts dt { font-size: 18px; font-style: italic; }
+.parts dd { font-size: 19px; line-height: 1.45; }
 .text-line { display: block; }
 .missing { color: var(--soft); font-style: italic; }
 .text .heading, .text .subtitle, .text .source { margin-left: 84px; }
@@ -173,6 +182,8 @@ button.row:hover .line { text-decoration: underline; text-decoration-color: var(
   .find { flex-basis: 100%; max-width: none; }
   main { padding: 0 18px 90px; }
   .testament, .guide { padding-top: 44px; }
+  .testament { scroll-margin-top: 80px; }
+  .testament > .label { justify-content: space-between; }
   .word-start { justify-content: flex-start; gap: 0 14px; padding: 26px 0 2px 34px; }
   .word-start .note { font-size: 17px; }
   .book { padding-left: 34px; scroll-margin-top: 130px; }
@@ -183,13 +194,17 @@ button.row:hover .line { text-decoration: underline; text-decoration-color: var(
   .practice-link { float: none; display: inline-block; margin: 0 0 8px; }
   .chapters { padding-left: 8px; }
   .chapters li { grid-template-columns: 26px minmax(0, 1fr); gap: 0 10px; scroll-margin-top: 150px; }
+  .chapters .line { font-size: 21px; }
+  .chapters .text { margin-left: 10px; padding-left: 4px; }
   .verse { grid-template-columns: 26px 22px minmax(0, 1fr); gap: 0 9px; scroll-margin: 150px; }
   .verse .letter { font-size: 21px; }
   .verse p { font-size: 18px; }
   .text .heading, .text .subtitle, .text .source { margin-left: 66px; }
   /* The word sits above its verse, so the text keeps its width. */
   .with-words .verse { grid-template-columns: 26px minmax(0, 1fr); padding: 7px 0; }
-  .with-words .verse p { grid-column: 2; }
+  .with-words .verse p, .with-words .verse .parts { grid-column: 2; }
+  .parts > div { grid-template-columns: 104px minmax(0, 1fr); gap: 0 10px; }
+  .parts dd { font-size: 18px; }
   .text.with-words .heading, .text.with-words .subtitle, .text.with-words .source { margin-left: 35px; }
   .practice { padding-top: 40px; }
   .card { padding: 26px 22px 24px; }

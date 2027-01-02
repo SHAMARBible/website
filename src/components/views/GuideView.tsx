@@ -58,7 +58,7 @@ const CONDITIONS = [
     items: [
       ['No X.', 'Every X needs a line below it that starts with X, so use one only when that line is already found. A verse word can start with “Ex” instead, such as “Examined” for Exodus 9:7.', 'Strongly preferred here.'],
       ['No hyphens in verse words.', 'Use “Shepherd,” not “Shepherd-King.”', 'Preferred here.'],
-      ['About three words to one.', 'If you use subwords, each one stands for about three words of the verse. This limits how long the verse word can be.', 'Not used here.']
+      ['About three words to one.', 'If you use subwords, each one stands for about three words of the verse. This limits how long the verse word can be.', 'Not followed here. Subwords are written only for 1 John 1 so far, and they can skip letters.']
     ]
   }
 ];
@@ -114,8 +114,8 @@ export const GuideView: React.FC = () => {
             <p>That S begins a single word for the verse. “Shepherd” reminds you of verse 1, “The LORD is my shepherd; I shall not want.” The word can be any length.</p>
           </Step>
           <Step level="Subwords (optional)">
-            <p>A verse word reminds you what the verse is about. If you want to rebuild the verse word for word, you can add one more level. Each letter of the verse word then begins a smaller word, called a subword, that stands for the next few words of the verse.</p>
-            <p>The verse word has to be the right length for this, so “Shepherd” would be too long. “Stay” fits:</p>
+            <p>A verse word reminds you what the verse is about. If you want to rebuild the verse word for word, you can add one more level. Letters of the verse word then begin smaller words, called subwords, and each one stands for the next few words of the verse.</p>
+            <p>The letters have to stay in order, but some can be skipped, so the same verse word can work for any translation. Other makers choose a verse word that uses every letter, like “Stay” for this verse:</p>
             <table>
               <thead>
                 <tr>
@@ -153,7 +153,7 @@ export const GuideView: React.FC = () => {
         </ol>
         <p>If you add subwords, there is another:</p>
         <ol start={5} className="points">
-          <Rule name="The whole verse, in order.">Each letter of the verse word begins a subword that stands for the next few words of the verse. Together they go from the first word of the verse to the last. Nothing is skipped, and nothing is covered twice.</Rule>
+          <Rule name="The whole verse, in order.">Each subword begins with a letter of the verse word, in order, and stands for the next few words of the verse. Together they go from the first word of the verse to the last. Nothing is skipped, and nothing is covered twice.</Rule>
         </ol>
       </Section>
 
