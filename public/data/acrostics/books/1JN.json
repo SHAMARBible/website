@@ -8,447 +8,716 @@
       "chapterPhrase": "",
       "verses": {
         "1": {
-          "acrostic": "",
-          "subwords": []
+          "acrostic": "Grasped",
+          "subwords": [
+            {
+              "translation": "BSB",
+              "letter": "G",
+              "position": 0,
+              "word": "Genesis",
+              "verseWordCount": 6
+            },
+            {
+              "translation": "BSB",
+              "letter": "A",
+              "position": 2,
+              "word": "Audible",
+              "verseWordCount": 4
+            },
+            {
+              "translation": "BSB",
+              "letter": "S",
+              "position": 3,
+              "word": "Seen",
+              "verseWordCount": 8
+            },
+            {
+              "translation": "BSB",
+              "letter": "P",
+              "position": 4,
+              "word": "Palms",
+              "verseWordCount": 11
+            },
+            {
+              "translation": "BSB",
+              "letter": "E",
+              "position": 5,
+              "word": "Eternal",
+              "verseWordCount": 6
+            }
+          ]
         },
         "2": {
-          "acrostic": "",
-          "subwords": []
+          "acrostic": "Observed",
+          "subwords": [
+            {
+              "translation": "BSB",
+              "letter": "O",
+              "position": 0,
+              "word": "Opened",
+              "verseWordCount": 8
+            },
+            {
+              "translation": "BSB",
+              "letter": "S",
+              "position": 2,
+              "word": "Seen",
+              "verseWordCount": 8
+            },
+            {
+              "translation": "BSB",
+              "letter": "E",
+              "position": 3,
+              "word": "Eternal",
+              "verseWordCount": 8
+            },
+            {
+              "translation": "BSB",
+              "letter": "R",
+              "position": 4,
+              "word": "Revealed",
+              "verseWordCount": 10
+            }
+          ]
         },
         "3": {
-          "acrostic": "",
-          "subwords": []
+          "acrostic": "Declare",
+          "subwords": [
+            {
+              "translation": "BSB",
+              "letter": "D",
+              "position": 0,
+              "word": "Disclosed",
+              "verseWordCount": 10
+            },
+            {
+              "translation": "BSB",
+              "letter": "C",
+              "position": 2,
+              "word": "Community",
+              "verseWordCount": 9
+            },
+            {
+              "translation": "BSB",
+              "letter": "A",
+              "position": 4,
+              "word": "Abba",
+              "verseWordCount": 9
+            },
+            {
+              "translation": "BSB",
+              "letter": "R",
+              "position": 5,
+              "word": "Redeemer",
+              "verseWordCount": 6
+            }
+          ]
         },
         "4": {
-          "acrostic": "",
-          "subwords": []
+          "acrostic": "Inscribe",
+          "subwords": [
+            {
+              "translation": "BSB",
+              "letter": "I",
+              "position": 0,
+              "word": "Ink",
+              "verseWordCount": 4
+            },
+            {
+              "translation": "BSB",
+              "letter": "C",
+              "position": 3,
+              "word": "Complete",
+              "verseWordCount": 7
+            }
+          ]
         },
         "5": {
-          "acrostic": "",
-          "subwords": []
+          "acrostic": "Shining",
+          "subwords": [
+            {
+              "translation": "BSB",
+              "letter": "H",
+              "position": 1,
+              "word": "Heard",
+              "verseWordCount": 10
+            },
+            {
+              "translation": "BSB",
+              "letter": "I",
+              "position": 2,
+              "word": "Inform",
+              "verseWordCount": 4
+            },
+            {
+              "translation": "BSB",
+              "letter": "I",
+              "position": 4,
+              "word": "Incandescent",
+              "verseWordCount": 3
+            },
+            {
+              "translation": "BSB",
+              "letter": "N",
+              "position": 5,
+              "word": "No",
+              "verseWordCount": 9
+            }
+          ]
         },
         "6": {
-          "acrostic": "",
-          "subwords": []
+          "acrostic": "Lying",
+          "subwords": [
+            {
+              "translation": "BSB",
+              "letter": "L",
+              "position": 0,
+              "word": "Linked",
+              "verseWordCount": 8
+            },
+            {
+              "translation": "BSB",
+              "letter": "Y",
+              "position": 1,
+              "word": "Yet",
+              "verseWordCount": 5
+            },
+            {
+              "translation": "BSB",
+              "letter": "I",
+              "position": 2,
+              "word": "Insincere",
+              "verseWordCount": 2
+            },
+            {
+              "translation": "BSB",
+              "letter": "N",
+              "position": 3,
+              "word": "Not",
+              "verseWordCount": 6
+            }
+          ]
         },
         "7": {
-          "acrostic": "",
-          "subwords": []
+          "acrostic": "Illuminated",
+          "subwords": [
+            {
+              "translation": "BSB",
+              "letter": "L",
+              "position": 1,
+              "word": "Light",
+              "verseWordCount": 13
+            },
+            {
+              "translation": "BSB",
+              "letter": "U",
+              "position": 3,
+              "word": "United",
+              "verseWordCount": 6
+            },
+            {
+              "translation": "BSB",
+              "letter": "M",
+              "position": 4,
+              "word": "Messiah",
+              "verseWordCount": 7
+            },
+            {
+              "translation": "BSB",
+              "letter": "A",
+              "position": 7,
+              "word": "All",
+              "verseWordCount": 5
+            }
+          ]
         },
         "8": {
-          "acrostic": "",
-          "subwords": []
+          "acrostic": "Gullible",
+          "subwords": [
+            {
+              "translation": "BSB",
+              "letter": "G",
+              "position": 0,
+              "word": "Guiltless",
+              "verseWordCount": 7
+            },
+            {
+              "translation": "BSB",
+              "letter": "L",
+              "position": 2,
+              "word": "Lie",
+              "verseWordCount": 3
+            },
+            {
+              "translation": "BSB",
+              "letter": "E",
+              "position": 7,
+              "word": "Empty",
+              "verseWordCount": 7
+            }
+          ]
         },
         "9": {
-          "acrostic": "",
-          "subwords": []
+          "acrostic": "Honest",
+          "subwords": [
+            {
+              "translation": "BSB",
+              "letter": "H",
+              "position": 0,
+              "word": "Humbly",
+              "verseWordCount": 5
+            },
+            {
+              "translation": "BSB",
+              "letter": "N",
+              "position": 2,
+              "word": "Never-failing",
+              "verseWordCount": 5
+            },
+            {
+              "translation": "BSB",
+              "letter": "E",
+              "position": 3,
+              "word": "Erase",
+              "verseWordCount": 5
+            },
+            {
+              "translation": "BSB",
+              "letter": "S",
+              "position": 4,
+              "word": "Scrub",
+              "verseWordCount": 7
+            }
+          ]
         },
         "10": {
-          "acrostic": "",
-          "subwords": []
+          "acrostic": "Twisted",
+          "subwords": [
+            {
+              "translation": "BSB",
+              "letter": "I",
+              "position": 2,
+              "word": "Innocent",
+              "verseWordCount": 7
+            },
+            {
+              "translation": "BSB",
+              "letter": "S",
+              "position": 3,
+              "word": "Slander",
+              "verseWordCount": 8
+            },
+            {
+              "translation": "BSB",
+              "letter": "D",
+              "position": 6,
+              "word": "Discarded",
+              "verseWordCount": 7
+            }
+          ]
         }
       }
     },
     "2": {
-      "acrostic": "OBEY AND LOVE HIM, NOT THE WORLD. STAY,",
+      "acrostic": "OBEY IN HIS LIGHT. SIN CANNOT FOOL US.",
       "chapterPhrase": "",
       "verses": {
         "1": {
-          "acrostic": "",
+          "acrostic": "Offender",
           "subwords": []
         },
         "2": {
-          "acrostic": "",
+          "acrostic": "Blood",
           "subwords": []
         },
         "3": {
-          "acrostic": "",
+          "acrostic": "Evidence",
           "subwords": []
         },
         "4": {
-          "acrostic": "",
+          "acrostic": "Yapping",
           "subwords": []
         },
         "5": {
-          "acrostic": "",
+          "acrostic": "Inside",
           "subwords": []
         },
         "6": {
-          "acrostic": "",
+          "acrostic": "Nazarene",
           "subwords": []
         },
         "7": {
-          "acrostic": "",
+          "acrostic": "Heard",
           "subwords": []
         },
         "8": {
-          "acrostic": "",
+          "acrostic": "Ignited",
           "subwords": []
         },
         "9": {
-          "acrostic": "",
+          "acrostic": "Spiteful",
           "subwords": []
         },
         "10": {
-          "acrostic": "",
+          "acrostic": "Lantern",
           "subwords": []
         },
         "11": {
-          "acrostic": "",
+          "acrostic": "Impaired",
           "subwords": []
         },
         "12": {
-          "acrostic": "",
+          "acrostic": "Grace",
           "subwords": []
         },
         "13": {
-          "acrostic": "",
+          "acrostic": "Household",
           "subwords": []
         },
         "14": {
-          "acrostic": "",
+          "acrostic": "Triumph",
           "subwords": []
         },
         "15": {
-          "acrostic": "",
+          "acrostic": "Separate",
           "subwords": []
         },
         "16": {
-          "acrostic": "",
+          "acrostic": "Impulses",
           "subwords": []
         },
         "17": {
-          "acrostic": "",
+          "acrostic": "Neverending",
           "subwords": []
         },
         "18": {
-          "acrostic": "",
+          "acrostic": "Counterfeit",
           "subwords": []
         },
         "19": {
-          "acrostic": "",
+          "acrostic": "Abandoned",
           "subwords": []
         },
         "20": {
-          "acrostic": "",
+          "acrostic": "Noble",
           "subwords": []
         },
         "21": {
-          "acrostic": "",
+          "acrostic": "Nonfiction",
           "subwords": []
         },
         "22": {
-          "acrostic": "",
+          "acrostic": "Opposes",
           "subwords": []
         },
         "23": {
-          "acrostic": "",
+          "acrostic": "Together",
           "subwords": []
         },
         "24": {
-          "acrostic": "",
+          "acrostic": "Foundation",
           "subwords": []
         },
         "25": {
-          "acrostic": "",
+          "acrostic": "Oath",
           "subwords": []
         },
         "26": {
-          "acrostic": "",
+          "acrostic": "Outsmart",
           "subwords": []
         },
         "27": {
-          "acrostic": "",
+          "acrostic": "Lessons",
           "subwords": []
         },
         "28": {
-          "acrostic": "",
+          "acrostic": "Unashamed",
           "subwords": []
         },
         "29": {
-          "acrostic": "",
+          "acrostic": "Siblings",
           "subwords": []
         }
       }
     },
     "3": {
-      "acrostic": "DEAR CHILDREN. LOVE IN ACTION.",
+      "acrostic": "DEAR FAMILY, LOVE ONE ANOTHER.",
       "chapterPhrase": "",
       "verses": {
         "1": {
-          "acrostic": "",
+          "acrostic": "Dearly",
           "subwords": []
         },
         "2": {
-          "acrostic": "",
+          "acrostic": "Eventually",
           "subwords": []
         },
         "3": {
-          "acrostic": "",
+          "acrostic": "Aspires",
           "subwords": []
         },
         "4": {
-          "acrostic": "",
+          "acrostic": "Rebellion",
           "subwords": []
         },
         "5": {
-          "acrostic": "",
+          "acrostic": "Flawless",
           "subwords": []
         },
         "6": {
-          "acrostic": "",
+          "acrostic": "Attached",
           "subwords": []
         },
         "7": {
-          "acrostic": "",
+          "acrostic": "Mislead",
           "subwords": []
         },
         "8": {
-          "acrostic": "",
+          "acrostic": "Invaded",
           "subwords": []
         },
         "9": {
-          "acrostic": "",
+          "acrostic": "Likeness",
           "subwords": []
         },
         "10": {
-          "acrostic": "",
+          "acrostic": "Yardstick",
           "subwords": []
         },
         "11": {
-          "acrostic": "",
+          "acrostic": "Love",
           "subwords": []
         },
         "12": {
-          "acrostic": "",
+          "acrostic": "Offering",
           "subwords": []
         },
         "13": {
-          "acrostic": "",
+          "acrostic": "Venom",
           "subwords": []
         },
         "14": {
-          "acrostic": "",
+          "acrostic": "Escaped",
           "subwords": []
         },
         "15": {
-          "acrostic": "",
+          "acrostic": "Outlaw",
           "subwords": []
         },
         "16": {
-          "acrostic": "",
+          "acrostic": "Nailed",
           "subwords": []
         },
         "17": {
-          "acrostic": "",
+          "acrostic": "Empathy",
           "subwords": []
         },
         "18": {
-          "acrostic": "",
+          "acrostic": "Actions",
           "subwords": []
         },
         "19": {
-          "acrostic": "",
+          "acrostic": "Nestled",
           "subwords": []
         },
         "20": {
-          "acrostic": "",
+          "acrostic": "Overrules",
           "subwords": []
         },
         "21": {
-          "acrostic": "",
+          "acrostic": "Trusting",
           "subwords": []
         },
         "22": {
-          "acrostic": "",
+          "acrostic": "Honors",
           "subwords": []
         },
         "23": {
-          "acrostic": "",
+          "acrostic": "Embrace",
           "subwords": []
         },
         "24": {
-          "acrostic": "",
+          "acrostic": "Remains",
           "subwords": []
         }
       }
     },
     "4": {
-      "acrostic": "IN GOD'S LOVE, NO FEAR LIVES.",
+      "acrostic": "INDEED, GOD IS LOVE ITSELF.",
       "chapterPhrase": "",
       "verses": {
         "1": {
-          "acrostic": "",
+          "acrostic": "Inspect",
           "subwords": []
         },
         "2": {
-          "acrostic": "",
+          "acrostic": "Nativity",
           "subwords": []
         },
         "3": {
-          "acrostic": "",
+          "acrostic": "Denies",
           "subwords": []
         },
         "4": {
-          "acrostic": "",
+          "acrostic": "Empowered",
           "subwords": []
         },
         "5": {
-          "acrostic": "",
+          "acrostic": "Earthly",
           "subwords": []
         },
         "6": {
-          "acrostic": "",
+          "acrostic": "Detect",
           "subwords": []
         },
         "7": {
-          "acrostic": "",
+          "acrostic": "Genetic",
           "subwords": []
         },
         "8": {
-          "acrostic": "",
+          "acrostic": "Oblivious",
           "subwords": []
         },
         "9": {
-          "acrostic": "",
+          "acrostic": "Delivered",
           "subwords": []
         },
         "10": {
-          "acrostic": "",
+          "acrostic": "Instead",
           "subwords": []
         },
         "11": {
-          "acrostic": "",
+          "acrostic": "Share",
           "subwords": []
         },
         "12": {
-          "acrostic": "",
+          "acrostic": "Lives",
           "subwords": []
         },
         "13": {
-          "acrostic": "",
+          "acrostic": "Occupies",
           "subwords": []
         },
         "14": {
-          "acrostic": "",
+          "acrostic": "Verify",
           "subwords": []
         },
         "15": {
-          "acrostic": "",
+          "acrostic": "Exclaims",
           "subwords": []
         },
         "16": {
-          "acrostic": "",
+          "acrostic": "Immersed",
           "subwords": []
         },
         "17": {
-          "acrostic": "",
+          "acrostic": "Trial",
           "subwords": []
         },
         "18": {
-          "acrostic": "",
+          "acrostic": "Secure",
           "subwords": []
         },
         "19": {
-          "acrostic": "",
+          "acrostic": "Echo",
           "subwords": []
         },
         "20": {
-          "acrostic": "",
+          "acrostic": "Loathes",
           "subwords": []
         },
         "21": {
-          "acrostic": "",
+          "acrostic": "Family",
           "subwords": []
         }
       }
     },
     "5": {
-      "acrostic": "SHARE ETERNAL LIFE IN HIM.",
+      "acrostic": "SO NOW, GOD'S SON IS OUR LIFE.",
       "chapterPhrase": "",
       "verses": {
         "1": {
-          "acrostic": "",
+          "acrostic": "Surname",
           "subwords": []
         },
         "2": {
-          "acrostic": "",
+          "acrostic": "Obedient",
           "subwords": []
         },
         "3": {
-          "acrostic": "",
+          "acrostic": "Natural",
           "subwords": []
         },
         "4": {
-          "acrostic": "",
+          "acrostic": "Overcomes",
           "subwords": []
         },
         "5": {
-          "acrostic": "",
+          "acrostic": "Winner",
           "subwords": []
         },
         "6": {
-          "acrostic": "",
+          "acrostic": "Genuine",
           "subwords": []
         },
         "7": {
-          "acrostic": "",
+          "acrostic": "Outspoken",
           "subwords": []
         },
         "8": {
-          "acrostic": "",
+          "acrostic": "Ditto",
           "subwords": []
         },
         "9": {
-          "acrostic": "",
+          "acrostic": "Stronger",
           "subwords": []
         },
         "10": {
-          "acrostic": "",
+          "acrostic": "Sealed",
           "subwords": []
         },
         "11": {
-          "acrostic": "",
+          "acrostic": "Outlive",
           "subwords": []
         },
         "12": {
-          "acrostic": "",
+          "acrostic": "Needed",
           "subwords": []
         },
         "13": {
-          "acrostic": "",
+          "acrostic": "Informed",
           "subwords": []
         },
         "14": {
-          "acrostic": "",
+          "acrostic": "Speak",
           "subwords": []
         },
         "15": {
-          "acrostic": "",
+          "acrostic": "Obtain",
           "subwords": []
         },
         "16": {
-          "acrostic": "",
+          "acrostic": "Uplift",
           "subwords": []
         },
         "17": {
-          "acrostic": "",
+          "acrostic": "Rotten",
           "subwords": []
         },
         "18": {
-          "acrostic": "",
+          "acrostic": "Lifeguard",
           "subwords": []
         },
         "19": {
-          "acrostic": "",
+          "acrostic": "Imprisoned",
           "subwords": []
         },
         "20": {
-          "acrostic": "",
+          "acrostic": "Friendship",
           "subwords": []
         },
         "21": {
-          "acrostic": "",
+          "acrostic": "Evict",
           "subwords": []
         }
       }

@@ -1,5 +1,9 @@
 export interface SubwordMap {
+  /** Set when the sheet names a translation, such as "BSB". */
+  translation?: string;
   letter: string;
+  /** The letter's place in the verse word, counting from 0. Set when there is a translation. */
+  position?: number;
   word: string;
   verseWordCount: number;
 }

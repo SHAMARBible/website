@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { parse } from 'csv-parse/sync';
 import 'dotenv/config';
+import { readVerseCell } from './verse-cell.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,7 +16,7 @@ if (!SHEET_ID) {
 }
 
 // The tabs to read. When a new version of the tabs is made, change the names here.
-const TABS = { books: "Books V2", OT: "OT V2", NT: "NT V2" };
+const TABS = { books: "Books", OT: "OT", NT: "NT" };
 
 const getCsvUrl = (sheet) => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheet)}`;
 
@@ -175,52 +176,14 @@ async function main() {
              continue;
            }
 
-           // Example: "LETTER: Lord, Elect, To"
-           let verseAcrostic = "";
-           const subwordsRaw = [];
-
-           const splitIndex = cellContent.indexOf(':');
-           if (splitIndex !== -1) {
-             verseAcrostic = cellContent.substring(0, splitIndex).trim();
-             const rest = cellContent.substring(splitIndex + 1).trim();
-             if (rest) {
-               const parts = rest.split(',');
-               let letterIdx = 0;
-               for (const part of parts) {
-                 const rawWord = part.trim();
-                 if (rawWord) {
-                   let cleanWord = rawWord;
-                   let wordCount = 0;
-                   
-                   // Match syntax like "Yield(3)" or "Yield (3)"
-                   const match = rawWord.match(/^(.+?)(?:\s*\((\d+)\))?$/);
-                   if (match) {
-                     cleanWord = match[1].trim();
-                     if (match[2]) {
-                       wordCount = parseInt(match[2], 10);
-                     }
-                   }
-
-                   const charIdx = Math.min(letterIdx, verseAcrostic.length - 1);
-                   const assignedLetter = verseAcrostic.charAt(charIdx) || cleanWord.charAt(0) || "";
-                   
-                   subwordsRaw.push({
-                     letter: assignedLetter.toUpperCase(),
-                     word: cleanWord,
-                     verseWordCount: wordCount
-                   });
-                   letterIdx++;
-                 }
-               }
-             }
-           } else {
-             // Just an acrostic with no colon
-             verseAcrostic = cellContent;
+           const { acrostic, subwords, problems } = readVerseCell(cellContent);
+           for (const problem of problems) {
+             console.warn(`⚠️ ${currentBookId} ${chapterNum}:${verseCounter} ${problem}`);
            }
 
            verses[verseCounter.toString()] = {
-             acrostic: verseAcrostic,
-             subwords: subwordsRaw
+             acrostic,
+             subwords
            };
 
            verseCounter++;

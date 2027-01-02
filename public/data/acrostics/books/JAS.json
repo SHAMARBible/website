@@ -5,1027 +5,115 @@
   "chapters": {
     "1": {
       "acrostic": "SLOW TO SPEAK, QUICK TO LISTEN, AND",
-      "chapterPhrase": "Writing to the Tribes who Revel when their Inner struggles help them Attain endurance, he tells those Lacking wisdom to ask without Swayings; otherwise, they should Think their Empty faith will make the Small exalt and the rich Topple as the sun Overheats them; but the Unbroken earn the crown, Refusing to blame God for their Flawed desires that breed sinful Actions; he corrects their Ideas about God, showing every Treasure and Harvest comes from above, advising them to tame their Speech since anger disrupts Order, but a Planted word requires them to React, not just be an Observer who forgets their Visage, but Executing the law, realizing fake piety is Invalid without Treating the vulnerable.",
+      "chapterPhrase": "",
       "verses": {
         "1": {
-          "acrostic": "TRIBES",
-          "subwords": [
-            {
-              "letter": "T",
-              "word": "Twelve",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Removed",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "I",
-              "word": "Israelites",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "B",
-              "word": "Believers",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Emissary",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "S",
-              "word": "Servant",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "2": {
-          "acrostic": "REVEL",
-          "subwords": [
-            {
-              "letter": "R",
-              "word": "Rejoice",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Encountering",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "V",
-              "word": "Various",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Extreme",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "L",
-              "word": "Lows",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "3": {
-          "acrostic": "INNER",
-          "subwords": [
-            {
-              "letter": "I",
-              "word": "Intense",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "Now",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "New",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Endurance",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Resolve",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "4": {
-          "acrostic": "ATTAIN",
-          "subwords": [
-            {
-              "letter": "A",
-              "word": "Allowing",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "T",
-              "word": "The",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "T",
-              "word": "True",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "And",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "I",
-              "word": "Improved",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "Nothing",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "5": {
-          "acrostic": "LACKING",
-          "subwords": [
-            {
-              "letter": "L",
-              "word": "Lacks",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "Ask",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "C",
-              "word": "Creator",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "K",
-              "word": "Kindly",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "I",
-              "word": "In",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "Not",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "G",
-              "word": "Given",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "6": {
-          "acrostic": "SWAYINGS",
-          "subwords": [
-            {
-              "letter": "S",
-              "word": "Sea",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "W",
-              "word": "Wind",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "Asking",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "Y",
-              "word": "Yielding",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "I",
-              "word": "In",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "No",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "G",
-              "word": "Guesses",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "S",
-              "word": "Seeker",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "7": {
-          "acrostic": "THINK",
-          "subwords": [
-            {
-              "letter": "T",
-              "word": "That",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "H",
-              "word": "He",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "I",
-              "word": "Inherit",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "Nothing",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "K",
-              "word": "King",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "8": {
-          "acrostic": "EMPTY",
-          "subwords": [
-            {
-              "letter": "E",
-              "word": "Erratic",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "M",
-              "word": "Man",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "P",
-              "word": "Pathways",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "T",
-              "word": "Totally",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "Y",
-              "word": "Yearnings",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "9": {
-          "acrostic": "SMALL",
-          "subwords": [
-            {
-              "letter": "S",
-              "word": "Status",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "M",
-              "word": "Member",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "Always",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "L",
-              "word": "Lofty",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "L",
-              "word": "Level",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "10": {
-          "acrostic": "TOPPLE",
-          "subwords": [
-            {
-              "letter": "T",
-              "word": "The",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "O",
-              "word": "Offender",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "P",
-              "word": "Perishes",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "P",
-              "word": "Plants",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "L",
-              "word": "Like",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Earth",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "11": {
-          "acrostic": "OVERHEATS",
-          "subwords": [
-            {
-              "letter": "O",
-              "word": "Orb",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "V",
-              "word": "Viciously",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Evaporating",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Radiance",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "H",
-              "word": "Health",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Extinguished",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "Amidst",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "T",
-              "word": "Their",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "S",
-              "word": "Schemes",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "12": {
-          "acrostic": "UNBROKEN",
-          "subwords": [
-            {
-              "letter": "U",
-              "word": "Under",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "Noble",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "B",
-              "word": "Believer",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Receives",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "O",
-              "word": "Our",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "K",
-              "word": "King's",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Endless",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "Name",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "13": {
-          "acrostic": "REFUSING",
-          "subwords": [
-            {
-              "letter": "R",
-              "word": "Reject",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Evil",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "F",
-              "word": "For",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "U",
-              "word": "Us",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "S",
-              "word": "Saying",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "I",
-              "word": "I",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "Not",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "G",
-              "word": "God",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "14": {
-          "acrostic": "FLAWED",
-          "subwords": [
-            {
-              "letter": "F",
-              "word": "For",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "L",
-              "word": "Lured",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "And",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "W",
-              "word": "When",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Evil",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "D",
-              "word": "Desire",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "15": {
-          "acrostic": "ACTIONS",
-          "subwords": [
-            {
-              "letter": "A",
-              "word": "And",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "C",
-              "word": "Conceived",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "T",
-              "word": "Then",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "I",
-              "word": "Infant",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "O",
-              "word": "Offers",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "New",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "S",
-              "word": "Sorrows",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "16": {
-          "acrostic": "IDEAS",
-          "subwords": [
-            {
-              "letter": "I",
-              "word": "Ignore",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "D",
-              "word": "Deceptive",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Errors",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "And",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "S",
-              "word": "Sins",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "17": {
-          "acrostic": "TREASURE",
-          "subwords": [
-            {
-              "letter": "T",
-              "word": "Top",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Radiant",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Every",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "And",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "S",
-              "word": "Shifting",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "U",
-              "word": "Unchanging",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Remains",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Exact",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "18": {
-          "acrostic": "HARVEST",
-          "subwords": [
-            {
-              "letter": "H",
-              "word": "His",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "Authority",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Reality",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "V",
-              "word": "Vessels",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Early",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "S",
-              "word": "Selected",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "T",
-              "word": "Things",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "19": {
-          "acrostic": "SPEECH",
-          "subwords": [
-            {
-              "letter": "S",
-              "word": "Slow",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "P",
-              "word": "Patience",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Ears",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Every",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "C",
-              "word": "Christian",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "H",
-              "word": "Hear",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "20": {
-          "acrostic": "ORDER",
-          "subwords": [
-            {
-              "letter": "O",
-              "word": "Of",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Rage",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "D",
-              "word": "Does",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Exact",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Righteousness",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "21": {
-          "acrostic": "PLANTED",
-          "subwords": [
-            {
-              "letter": "P",
-              "word": "Put",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "L",
-              "word": "Likewise",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "And",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "Now",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "T",
-              "word": "The",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Eternal",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "D",
-              "word": "Decrees",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "22": {
-          "acrostic": "REACT",
-          "subwords": [
-            {
-              "letter": "R",
-              "word": "Requires",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Executing",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "And",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "C",
-              "word": "Cheating",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "T",
-              "word": "Themselves",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "23": {
-          "acrostic": "OBSERVER",
-          "subwords": [
-            {
-              "letter": "O",
-              "word": "Only",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "B",
-              "word": "But",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "S",
-              "word": "Sees",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Exact",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Reflection",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "V",
-              "word": "Viewing",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Eyes",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Really",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "24": {
-          "acrostic": "VISAGE",
-          "subwords": [
-            {
-              "letter": "V",
-              "word": "Views",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "I",
-              "word": "Instantly",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "S",
-              "word": "Slips",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "Away",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "G",
-              "word": "Guy",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Exactly",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "25": {
-          "acrostic": "EXECUTING",
-          "subwords": [
-            {
-              "letter": "E",
-              "word": "Examines",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "X",
-              "word": "X-cellent",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Emancipating",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "C",
-              "word": "Continues",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "U",
-              "word": "Unforgetting",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "T",
-              "word": "Truly",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "I",
-              "word": "Is",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "Now",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "G",
-              "word": "Glad",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "26": {
-          "acrostic": "INVALID",
-          "subwords": [
-            {
-              "letter": "I",
-              "word": "If",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "Not",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "V",
-              "word": "Vocal",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "And",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "L",
-              "word": "Lies",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "I",
-              "word": "Is",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "D",
-              "word": "Dead",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         },
         "27": {
-          "acrostic": "TREATING",
-          "subwords": [
-            {
-              "letter": "T",
-              "word": "True",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "R",
-              "word": "Religion",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "E",
-              "word": "Expects",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "A",
-              "word": "Aiding",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "T",
-              "word": "Those",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "I",
-              "word": "In",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "N",
-              "word": "No",
-              "verseWordCount": 0
-            },
-            {
-              "letter": "G",
-              "word": "Guilt",
-              "verseWordCount": 0
-            }
-          ]
+          "acrostic": "",
+          "subwords": []
         }
       }
     },

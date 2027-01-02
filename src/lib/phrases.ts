@@ -22,6 +22,7 @@ const TITLES: Array<[RegExp, string]> = [
   [/\b(his|the|my) spirit\b/g, '$1 Spirit'],
   [/\bour father\b/g, 'our Father'],
   [/\bson of God\b/g, 'Son of God'],
+  [/\bGod's son\b/g, "God's Son"],
   [/\bson of man\b/g, 'Son of Man'],
   [/\b(beloved|only) son\b/g, '$1 Son'],
   [/\bkill the son\b/g, 'kill the Son'],
